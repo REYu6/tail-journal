@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Auth from "./owner/Auth";
 import { PetDetail, PetForm, PetList } from "./owner/Pets";
-import { Album, OrderDetail, OrderList } from "./owner/Orders";
+import { Album, OrderDetail, OrderList, OrderModelCompare } from "./owner/Orders";
 import { Create, WorkDetail } from "./owner/Studio";
 import { Entry, Note, NotFound, Wait } from "./owner/ui";
 import { same, useStudio, type Account, type Nav } from "./owner/data";
@@ -113,6 +113,8 @@ export default function Owner({
   if (path === "/orders") return <OrderList {...props} />;
   if (fragment[0] === "orders" && fragment[1]) {
     const order = data.orders.find((o) => same(o.id, fragment[1]));
+    if (order && fragment[2] === "compare" && order.kind === "model" && order.preview_url)
+      return <OrderModelCompare key={order.id} {...props} order={order} />;
     return order ? (
       <OrderDetail key={order.id} {...props} order={order} />
     ) : (

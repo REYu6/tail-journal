@@ -39,7 +39,7 @@ import {
   Wait,
 } from "./ui";
 
-function ModelView({ url }: { url: string }) {
+function ModelView({ url, disablePan = false }: { url: string; disablePan?: boolean }) {
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
   const node = useRef<HTMLElement | null>(null);
@@ -83,17 +83,22 @@ function ModelView({ url }: { url: string }) {
           </button>
         </div>
       ) : ready ? (
-        createElement("model-viewer", {
-          ref: node,
-          src: url,
-          alt: "可旋转查看的宠物立体模型",
-          "camera-controls": true,
-          "touch-action": "pan-y",
-          "shadow-intensity": "0.8",
-          "interaction-prompt": "none",
-          exposure: "1",
-          style: { width: "100%", height: "100%" },
-        })
+        createElement(
+          "model-viewer",
+          {
+            ref: node,
+            src: url,
+            alt: "可旋转查看的宠物立体模型",
+            "camera-controls": true,
+            "disable-pan": disablePan,
+            "touch-action": "pan-y",
+            "shadow-intensity": "0.8",
+            "interaction-prompt": "none",
+            exposure: "1",
+            style: { width: "100%", height: "100%" },
+          },
+          disablePan && <span slot="pan-target" hidden />,
+        )
       ) : (
         <Wait label="正在准备 3D 预览…" />
       )}
@@ -194,6 +199,42 @@ export function OrderList({ data, nav, refresh }: StudioProps) {
     </Entry>
   );
 }
+export function OrderModelCompare({
+  order,
+  data,
+  nav,
+}: StudioProps & { order: Order }) {
+  const pet = data.pets.find((item) => same(item.id, order.pet_id));
+  const photo = pet?.photos.find((item) => same(item.id, order.photo_ids?.[0]));
+  const portrait = order.candidate_id && data.orders.find(
+    (item) => item.kind === "portrait" && same(item.candidate_id, order.candidate_id),
+  );
+  const reference = portrait ? portrait.downloads[0]?.url : photo?.url;
+  return (
+    <Entry
+      title={(pet?.name ?? "宠物") + "的原图与 3D 模型"}
+      back={["返回订单", () => nav(orderLink(order))]}
+    >
+      <div className="ow-model-compare">
+        <figure>
+          <div className="ow-compare-reference">
+            {reference ? (
+              <img src={reference} alt="这笔订单使用的建模参考图" />
+            ) : (
+              <p>这笔订单的参考图暂不可查看。</p>
+            )}
+          </div>
+          <figcaption>{order.candidate_id ? "参考肖像" : "建模原照"}</figcaption>
+        </figure>
+        <figure>
+          <ModelView url={order.preview_url!} disablePan />
+          <figcaption>订单的 3D 模型</figcaption>
+        </figure>
+      </div>
+    </Entry>
+  );
+}
+
 export function OrderDetail({
   order,
   data,
@@ -247,10 +288,19 @@ export function OrderDetail({
       <div className="ow-order-layout">
         <div>
           {model && order.preview_url ? (
-            <ModelView
-              key={order.preview_url + "-" + (order.revision_count ?? 0)}
-              url={order.preview_url}
-            />
+            <>
+              <ModelView
+                key={order.preview_url + "-" + (order.revision_count ?? 0)}
+                url={order.preview_url}
+              />
+              <button
+                className="ow-btn ow-secondary ow-spaced"
+                onClick={() => nav(orderLink(order) + "/compare")}
+              >
+                <Images size={16} />
+                对比原图和 3D 模型
+              </button>
+            </>
           ) : picture ? (
             <div className="ow-order-art">
               <img src={picture} alt="订单对应的纪念肖像" />

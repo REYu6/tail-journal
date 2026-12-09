@@ -60,6 +60,7 @@ export interface Order {
   generation_status: string;
   delivery_status: string;
   candidate_id?: Id;
+  photo_ids?: Id[];
   owner_confirmed: boolean;
   quality_checked: boolean;
   preview_url?: string;
