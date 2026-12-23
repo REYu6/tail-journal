@@ -58,7 +58,8 @@ export function Create({
   const action = useAction(refresh);
   const getKey = useRequestKey();
   const model = kind === "model";
-  const maxPhotos = model ? 4 : 10;
+  const hunyuan = model && data.mode.model_provider === "hunyuan";
+  const maxPhotos = model ? (hunyuan ? 1 : 4) : 10;
   const paid = pet
     ? data.orders.filter(
         (o) =>
@@ -227,7 +228,9 @@ export function Create({
                 <legend>选择参考照片</legend>
                 <p className="ow-field-help">
                   {model
-                    ? "可选 1 至 4 张原照。正脸、侧面和背面都清楚，有助于还原它的体态。"
+                    ? hunyuan
+                      ? "请选择一张主体完整、背景简单的正面照。"
+                      : "可选 1 至 4 张原照。正脸、侧面和背面都清楚，有助于还原它的体态。"
                     : "可选 1 至 10 张原照。第一张为主参考，其余照片用来核对花纹。"}
                 </p>
                 {pet.photos.length === 0 ? (
@@ -247,9 +250,16 @@ export function Create({
                         <button
                           className={"ow-pick " + (i >= 0 ? "is-current" : "")}
                           type="button"
-                          disabled={i < 0 && chosen.length >= maxPhotos}
+                        disabled={!hunyuan && i < 0 && chosen.length >= maxPhotos}
                           key={p.id}
-                          onClick={() => toggle(p.id)}
+                        onClick={() => {
+                          if (hunyuan && i < 0) {
+                            setChosen([p.id]);
+                            setAccept(false);
+                          } else {
+                            toggle(p.id);
+                          }
+                        }}
                           aria-pressed={i >= 0}
                           aria-label={(i >= 0 ? "取消选择" : "选择") + p.name}
                         >
@@ -299,7 +309,7 @@ export function Create({
                 <span>我了解照片没有拍到的部位会由模型推测补全。</span>
               </label>
             )}
-            {pet.traits && (
+            {pet.traits && !hunyuan && (
               <p className="ow-tip">
                 <ScanEye size={16} />
                 <span>将保留的特征：{pet.traits}</span>
@@ -325,15 +335,15 @@ export function Create({
           </form>
           <aside className="ow-create-aside">
             <img
-              className={model ? "ow-corgi-sample" : undefined}
+              className={model ? "ow-puppy-sample" : undefined}
               src={
                 model
-                  ? "/media/studio-corgi-preview.webp"
+                  ? "/media/puppy-figure.webp"
                   : "/media/portrait.webp"
               }
               alt={
                 model
-                  ? "暖橘柯基坐在橡木纹底座上的立体样件"
+                  ? "奶白色垂耳小狗的立体造型效果图"
                   : "宠物肖像作品示例"
               }
             />
@@ -342,9 +352,10 @@ export function Create({
               <h2>{model ? "立体纪念模型" : "专属纪念肖像"}</h2>
               <p>
                 {model
-                  ? "付款后开始建模。在线旋转查看，确认外观、通过质检后，领取 GLB 与 STL 文件。"
+                  ? "可拖动旋转，查看白色小狗 3D 样件的各个角度。"
                   : "先看候选作品，可以提出一次修改。选中满意的版本后，再购买高清无水印原图。"}
               </p>
+              {model && <a href="/demo/puppy">查看 3D 样件</a>}
               <strong>
                 {money(model ? data.prices.model : data.prices.portrait)}
                 <small> / {model ? "只" : "幅"}</small>

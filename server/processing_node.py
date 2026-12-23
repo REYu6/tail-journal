@@ -1,5 +1,6 @@
 """Run a model processing worker with `python -m server.processing_node`."""
 
+import gzip
 import json
 import logging
 import math
@@ -15,12 +16,11 @@ from pathlib import Path
 import httpx
 
 from .mesh_files import inspect_stl, stl_from_glb
+from .transfer import LinkProfile, MAX_MODEL_BYTES, MIB
 
 log = logging.getLogger("tail-journal.node")
-MIB = 1024 * 1024
 CHUNK = 64 * 1024
 PROBE_BYTES = 128 * 1024
-MAX_MODEL_BYTES = 200 * MIB
 
 
 def number(value, minimum=0):
@@ -50,6 +50,8 @@ class Node:
         self.active = None
         self.lost = threading.Event()
         self.metrics = {}
+        self.profile = LinkProfile()
+        self.last_bulk_upload = None
         self.heartbeat_interval = number(
             os.getenv("PET_NODE_HEARTBEAT_SECONDS", "2"), 0.05
         )
@@ -86,10 +88,39 @@ class Node:
         response.raise_for_status()
         return response.json()
 
+    def observe(self, name, value, weight=0.65):
+        with self.lock:
+            old = getattr(self.profile, name)
+            if old is not None and not (name == "fixed_s" and old == 0):
+                value = weight * value + (1 - weight) * old
+            setattr(self.profile, name, value)
+
+    def payload_rate(self, name, size, elapsed, *, probe=False, send_s=None, receive_s=None):
+        # Sending and receiving overlap. Each local span can miss buffered bytes,
+        # so use the longer span. No clock synchronization is needed.
+        timed = (send_s is not None and receive_s is not None
+                 and math.isfinite(receive_s) and receive_s > 0)
+        if timed:
+            seconds = max(send_s, receive_s, 0.000001)
+        else:
+            # GETs and older coordinators only supply round-trip timings.
+            seconds = max(elapsed - self.profile.fixed_s, elapsed * 0.1, 0.000001)
+        weight = 0.65
+        if name == "up":
+            now = time.monotonic()
+            if not probe and size >= MIB:
+                self.last_bulk_upload = now
+            elif (probe and self.last_bulk_upload is not None
+                  and now - self.last_bulk_upload < 2 * self.probe_interval):
+                # A two-chunk idle probe is noisier than a recent bulk PUT.
+                weight = 0.10
+        self.observe(name, min(999999, size / MIB / seconds), weight)
+
     def heartbeat(self):
         with self.lock:
             active = self.active
             fields = self.metrics.copy()
+            fields["profile"] = self.profile.model_dump()
             if active:
                 fields.update(job_id=active[0], epoch=active[1])
         reply = self.json("heartbeat", capabilities=["model"], **fields)
@@ -122,7 +153,9 @@ class Node:
         started, prior_bytes = window
         now = time.monotonic()
         if now - started >= 1.0:
-            self.measure(name, (transferred - prior_bytes) / MIB / (now - started))
+            rate = (transferred - prior_bytes) / MIB / (now - started)
+            self.measure(name, rate)
+            self.observe("down" if name == "read_mbps" else "up", rate)
             return now, transferred
         return window
 
@@ -133,6 +166,9 @@ class Node:
         window = (started, 0)
         with self.client.stream("GET", path, params=params) as response:
             response.raise_for_status()
+            if path == "probe":
+                # Small GET time to headers includes coordinator/storage overhead.
+                self.observe("fixed_s", time.monotonic() - started)
             for chunk in response.iter_bytes(CHUNK):
                 if len(data) + len(chunk) > MAX_MODEL_BYTES:
                     raise ValueError("模型文件超过传输上限")
@@ -141,12 +177,28 @@ class Node:
                 window = self.sample_window("read_mbps", window, len(data))
                 previous = time.monotonic()
         elapsed = max(time.monotonic() - started, 0.000001)
-        self.measure("read_mbps", len(data) / MIB / elapsed)
+        if data:
+            self.measure("read_mbps", len(data) / MIB / elapsed)
+            self.payload_rate("down", len(data), elapsed)
         return bytes(data)
 
-    def write(self, path, data, params=None):
+    def write(self, path, data, params=None, mode="off"):
+        raw_size = len(data)
+        encoding = "identity"
+        rate = self.profile.up or self.metrics.get("write_mbps", 8)
+        _, compress = self.profile.upload(raw_size, rate, mode)
+        if compress:
+            start = time.monotonic()
+            encoded = gzip.compress(data, compresslevel=1, mtime=0)
+            encode_s = time.monotonic() - start
+            if len(encoded) <= MAX_MODEL_BYTES and (mode == "gzip" or len(encoded) < raw_size):
+                data, encoding = encoded, "gzip"
+
+        send_s = None
+
         def parts():
-            previous = time.monotonic()
+            nonlocal send_s
+            send_start = previous = time.monotonic()
             window = (previous, 0)
             for offset in range(0, len(data), CHUNK):
                 chunk = data[offset : offset + CHUNK]
@@ -154,6 +206,7 @@ class Node:
                 previous = time.monotonic()
                 yield chunk
                 window = self.sample_window("write_mbps", window, offset + len(chunk))
+            send_s = time.monotonic() - send_start
 
         started = time.monotonic()
         response = self.client.put(
@@ -162,14 +215,19 @@ class Node:
             params=params,
             headers={
                 "Content-Length": str(len(data)),
+                "Content-Encoding": encoding,
                 "Content-Type": "application/octet-stream",
             },
         )
         response.raise_for_status()
-        elapsed = (
-            time.monotonic() - started - response.json().get("finalize_seconds", 0)
-        )
+        reply = response.json()
+        elapsed = time.monotonic() - started - reply.get("finalize_seconds", 0)
         self.measure("write_mbps", len(data) / MIB / max(elapsed, 0.000001))
+        self.payload_rate("up", len(data), elapsed, probe=path == "probe",
+                          send_s=send_s, receive_s=reply.get("receive_s"))
+        if compress:
+            self.observe("ratio", min(2, len(encoded) / raw_size))
+            self.observe("codec_per_mib", min(3600, (encode_s + reply.get("decode_s", 0)) * MIB / raw_size))
 
     def probe(self):
         sample = self.read("probe")
@@ -197,8 +255,11 @@ class Node:
             stl = existing if existing is not None else stl_from_glb(glb)
             if inspect_stl(stl)["faces"] <= 0:
                 raise ValueError("模型没有有效的 STL 三角网格")
-            self.measure("compute_s", time.monotonic() - started)
-            self.write(prefix + "result", stl, params)
+            compute_s = time.monotonic() - started
+            self.measure("compute_s", compute_s)
+            if existing is None:
+                self.observe("compute_per_mib", compute_s * MIB / len(stl))
+            self.write(prefix + "result", stl, params, task.get("compression", "off"))
             log.info("完成 %s v%s", job_id, epoch)
         except InterruptedError:
             log.info("释放 %s v%s", job_id, epoch)

@@ -1,3 +1,4 @@
+import gzip
 import os
 import tempfile
 import unittest
@@ -42,10 +43,10 @@ class WorkerAPI(unittest.TestCase):
         self.assertEqual(sample.status_code, 200)
         self.assertEqual(len(sample.content), processing_api.PROBE_BYTES)
         before = list(self.root.iterdir())
-        self.assertEqual(
-            self.http.put(path, headers=self.auth, content=sample.content).status_code,
-            200,
-        )
+        response = self.http.put(path, headers=self.auth, content=sample.content)
+        self.assertEqual(response.status_code, 200)
+        self.assertGreater(response.json()["receive_s"], 0)
+        self.assertGreaterEqual(response.json()["finalize_seconds"], 0)
         self.assertEqual(list(self.root.iterdir()), before)
         with patch.dict(os.environ, {"PET_NODE_TOKEN": ""}):
             self.assertEqual(self.http.get(path, headers=self.auth).status_code, 401)
@@ -93,3 +94,41 @@ class WorkerAPI(unittest.TestCase):
             ):
                 self.assertEqual(self.http.get(url, headers=self.auth).status_code, 409)
             read.assert_not_called()
+
+    def test_gzip_validation_and_decoded_size_limit(self):
+        path = "/api/processing/tasks/job/result?node_id=A&epoch=1"
+        headers = {**self.auth, "Content-Encoding": "gzip"}
+        stl = demo_mesh()[1]
+        body = gzip.compress(stl)
+        with (
+            patch.object(processing_api.scheduler, "validate"),
+            patch.object(processing_api.scheduler, "complete") as commit,
+        ):
+            for damaged in (b"not-gzip", body[:-1], body + body, gzip.compress(b"not-stl")):
+                self.assertEqual(self.http.put(path, headers=headers, content=damaged).status_code, 422)
+            with patch.object(processing_api, "MAX_MODEL_BYTES", 128):
+                bomb = gzip.compress(bytes(4096))
+                self.assertEqual(self.http.put(path, headers=headers, content=bomb).status_code, 413)
+            unknown = {**self.auth, "Content-Encoding": "other"}
+            self.assertEqual(self.http.put(path, headers=unknown, content=body).status_code, 415)
+            commit.assert_not_called()
+            response = self.http.put(path, headers=headers, content=body)
+            self.assertEqual(response.status_code, 200)
+            self.assertGreater(response.json()["receive_s"], 0)
+            self.assertGreaterEqual(response.json()["decode_s"], 0)
+            self.assertEqual(storage.read(commit.call_args.args[3]), stl)
+            self.assertEqual(commit.call_args.kwargs, {
+                "encoding": "gzip", "wire_bytes": len(body), "output_bytes": len(stl)
+            })
+
+    def test_stale_gzip_upload_is_fenced_before_decode(self):
+        path = "/api/processing/tasks/job/result?node_id=A&epoch=1"
+        with (
+            patch.object(processing_api.scheduler, "validate", side_effect=HTTPException(409, "expired")),
+            patch.object(processing_api, "decode_gzip") as decode,
+        ):
+            response = self.http.put(
+                path, headers={**self.auth, "Content-Encoding": "gzip"}, content=b"expired"
+            )
+            self.assertEqual(response.status_code, 409)
+            decode.assert_not_called()

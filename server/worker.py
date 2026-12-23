@@ -125,8 +125,13 @@ def step():
             if distributed:
                 glb = next(o for o in outputs if o["kind"] == "glb")
                 size = glb.get("bytes") or storage.size(glb["key"])
+                expected = glb.get("expected_bytes")
+                if keys.get("stl"):
+                    stl = next(o for o in outputs if o["kind"] == "stl")
+                    expected = stl.get("bytes") or storage.size(stl["key"])
                 with database(True) as db:
-                    scheduler.enqueue(db, ident, job["target_id"], glb["key"], size, keys.get("stl", ""))
+                    scheduler.enqueue(db, ident, job["target_id"], glb["key"], size,
+                                      keys.get("stl", ""), expected)
                 return True
             # A persisted GLB may predate switching back to the local processor.
             if not keys.get("stl"):
@@ -141,7 +146,8 @@ def step():
     except Exception as err:
         # A transport failure at submission can follow a billable acceptance.
         # Never blindly submit the same work a second time.
-        logger.warning("Model task %s raised %s", ident, type(err).__name__)
+        reason = str(err) if isinstance(err, providers.ProviderError) else type(err).__name__
+        logger.warning("Model task %s raised %s", ident, reason)
         with database(True) as db:
             if not job["external_id"]:
                 failed(db, job, "uncertain", "提交后尚未核实受理结果，需运营核对供应商。")

@@ -1,0 +1,3888 @@
+{
+  "seed": 42,
+  "interval_s": 0.18,
+  "shapes": {
+    "down": [
+      64,
+      512,
+      384
+    ],
+    "up": [
+      24,
+      768,
+      512
+    ]
+  },
+  "ablation": [
+    {
+      "round": 1,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.354705388999946,
+          "compute_s": 3.1171419080001215,
+          "return_s": 1.24852549000002,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.835356990999799,
+          "compute_s": 1.4375783950001733,
+          "return_s": 0.6132272449999618,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6271992669999236,
+          "compute_s": 1.4073216280000906,
+          "return_s": 0.5999486030000298,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5587694650000685,
+          "compute_s": 2.5845900469998924,
+          "return_s": 1.1956979869999032,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.7824,
+        8.9938,
+        11.3467,
+        15.2096
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 15.751,
+      "p95_s": 15.21,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.4068267679999735,
+          "compute_s": 2.7130422570000974,
+          "return_s": 1.1806843289998596,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.725894797000137,
+          "compute_s": 1.2751199059998726,
+          "return_s": 0.5262732180001422,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.517724070999975,
+          "compute_s": 1.4570909639999172,
+          "return_s": 0.5267076740001357,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5735957690001214,
+          "compute_s": 2.6609599379999054,
+          "return_s": 1.2453461340001013,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 66047315,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 3,
+      "verified": 4,
+      "latencies_s": [
+        5.4184,
+        8.6024,
+        10.7981,
+        14.9487
+      ],
+      "encodings": [
+        "gzip",
+        "identity",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 15.489,
+      "p95_s": 14.949,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5908875969998917,
+          "compute_s": 2.8130573360001563,
+          "return_s": 1.0233243440000024,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.589387729000009,
+          "compute_s": 1.1157274310000957,
+          "return_s": 0.5425396389998696,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6023659529998895,
+          "compute_s": 1.0970225370001572,
+          "return_s": 0.518121476999795,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.575766407000174,
+          "compute_s": 2.5424497819999488,
+          "return_s": 1.1578429599999254,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        6.5024,
+        5.3669,
+        10.6586,
+        12.4814
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 13.022,
+      "p95_s": 12.481,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5870279180001035,
+          "compute_s": 2.8148949799999627,
+          "return_s": 1.32059990200014,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5958664029999454,
+          "compute_s": 1.2114486499999657,
+          "return_s": 0.5822633300001598,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6108007149998684,
+          "compute_s": 1.1583370390001164,
+          "return_s": 0.5253764740000406,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.576164379000147,
+          "compute_s": 2.4514928189998955,
+          "return_s": 1.3708341560000008,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        6.7791,
+        5.5119,
+        10.8362,
+        12.8961
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 13.437,
+      "p95_s": 12.896,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.3796467799998027,
+          "compute_s": 2.920877080000082,
+          "return_s": 1.063604252999994,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.844968267000013,
+          "compute_s": 1.5137356479999653,
+          "return_s": 0.5312243210000815,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6362328590000743,
+          "compute_s": 1.2709645140000703,
+          "return_s": 0.5379333799999131,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5310381020001387,
+          "compute_s": 2.3541557149999335,
+          "return_s": 1.1076813610000045,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.4218,
+        9.0001,
+        10.7388,
+        14.8601
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.409,
+      "p95_s": 14.86,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6563945249999961,
+          "compute_s": 2.6641141049999533,
+          "return_s": 2.982332488999873,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.688316046999944,
+          "compute_s": 1.297052098999984,
+          "return_s": 0.8017372090000663,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.5837829820000024,
+          "compute_s": 1.0572293100001389,
+          "return_s": 1.432026950999898,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1087926610000522,
+          "compute_s": 2.4639806139998655,
+          "return_s": 1.720565281000063,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        6.3907,
+        7.9054,
+        10.3484,
+        14.0136
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.554,
+      "p95_s": 14.014,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.14936170399983,
+          "compute_s": 2.3690684460000284,
+          "return_s": 2.2022057950000544,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6656942609999987,
+          "compute_s": 1.1513944329999504,
+          "return_s": 2.502815606000013,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.7004438670001036,
+          "compute_s": 1.1201999370000522,
+          "return_s": 2.4974121899999773,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1506052849999833,
+          "compute_s": 2.5801671380002063,
+          "return_s": 2.250485888999947,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        6.784,
+        5.4158,
+        10.8313,
+        13.4416
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 13.982,
+      "p95_s": 13.442,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6368972020000001,
+          "compute_s": 2.538389507000147,
+          "return_s": 3.075521785999854,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.712740111999892,
+          "compute_s": 1.1322778010001002,
+          "return_s": 0.7909433139998328,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6126568090001,
+          "compute_s": 1.0532419940000182,
+          "return_s": 1.4614745369999582,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1198281110000607,
+          "compute_s": 2.4156398919999447,
+          "return_s": 1.6465711509999892,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        6.2666,
+        7.7449,
+        10.3058,
+        13.7749
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.316,
+      "p95_s": 13.775,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6627809359999901,
+          "compute_s": 2.415383712999983,
+          "return_s": 5.033422467000037,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.733543888999975,
+          "compute_s": 1.2055896209999446,
+          "return_s": 1.1160408260000168,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.757634479999979,
+          "compute_s": 1.6090542730000834,
+          "return_s": 1.0887585689999923,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.599544453000135,
+          "compute_s": 2.442162011999926,
+          "return_s": 5.0345517929999914,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        8.1749,
+        8.1221,
+        16.6585,
+        15.949
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 17.019,
+      "p95_s": 16.659,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.145854212999893,
+          "compute_s": 2.270531548000008,
+          "return_s": 1.7503160090000165,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.7571595499998693,
+          "compute_s": 1.1372745690000556,
+          "return_s": 1.4080471320000925,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6399716020000596,
+          "compute_s": 1.1161448299999392,
+          "return_s": 1.444167206999964,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1117798359998687,
+          "compute_s": 2.4441381880001245,
+          "return_s": 1.671626440999944,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        6.2201,
+        4.3903,
+        8.6251,
+        12.1429
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 12.683,
+      "p95_s": 12.143,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3540628430000652,
+          "compute_s": 2.460036695999861,
+          "return_s": 0.6409296580000046,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9316651540000294,
+          "compute_s": 1.1637582540001858,
+          "return_s": 0.31922406699982275,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.880449064000004,
+          "compute_s": 1.0834230279999701,
+          "return_s": 0.3148978179999631,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3242205760000161,
+          "compute_s": 2.2795025770001303,
+          "return_s": 0.6601917609998509,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        3.5503,
+        2.4438,
+        4.7745,
+        6.4759
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 7.016,
+      "p95_s": 6.476,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.37440171599996575,
+          "compute_s": 2.590372722999973,
+          "return_s": 0.762676828000167,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9525619000000916,
+          "compute_s": 1.165440320000016,
+          "return_s": 0.3282885039998291,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9597950590000437,
+          "compute_s": 1.1754947040001298,
+          "return_s": 0.3224920969998948,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3119362550000915,
+          "compute_s": 2.4638603889998194,
+          "return_s": 0.6009936220000327,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        3.7367,
+        2.4539,
+        4.9414,
+        6.8219
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 7.363,
+      "p95_s": 6.822,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3645656419998886,
+          "compute_s": 2.431755472000077,
+          "return_s": 1.0087924499998735,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9493951270001162,
+          "compute_s": 1.1156245069998931,
+          "return_s": 0.44228330200007804,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9636308320000353,
+          "compute_s": 1.210778664999907,
+          "return_s": 0.44064595500003634,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3583097279999947,
+          "compute_s": 2.221370436000143,
+          "return_s": 0.9016069489998699,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        3.8467,
+        2.5995,
+        5.2478,
+        7.0203
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 7.561,
+      "p95_s": 7.02,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.37161327400008304,
+          "compute_s": 2.338881399999991,
+          "return_s": 0.9298651829999471,
+          "upload_bytes": 18657695,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9229508890000488,
+          "compute_s": 1.1087334809999447,
+          "return_s": 0.43800494299989623,
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.8851162549999572,
+          "compute_s": 1.0123073889999432,
+          "return_s": 0.43146077699998386,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.31659049999984745,
+          "compute_s": 2.175203756999963,
+          "return_s": 0.97990811700015,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        3.6916,
+        2.5341,
+        4.8943,
+        6.7977
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 7.337,
+      "p95_s": 6.798,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.33267917600005603,
+          "compute_s": 2.4539090329999453,
+          "return_s": 0.6339586690000942,
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9353258710000318,
+          "compute_s": 1.1610483049998948,
+          "return_s": 0.31124912600012067,
+          "upload_bytes": 19660884,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9033846079998966,
+          "compute_s": 1.037829722999959,
+          "return_s": 0.3103415830000813,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.32781486700014284,
+          "compute_s": 2.233318588999964,
+          "return_s": 0.6193852339999921,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        3.5531,
+        2.5112,
+        4.7901,
+        6.3961
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 6.936,
+      "p95_s": 6.396,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5669793450001634,
+          "compute_s": 1.1078216799999154,
+          "return_s": 0.5154342610001095,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5668503689998943,
+          "compute_s": 2.4131260690001,
+          "return_s": 1.0897730130000127,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.3309265729999424,
+          "compute_s": 2.6825957480000397,
+          "return_s": 1.0003222220000225,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5248107209999944,
+          "compute_s": 1.1171965129999535,
+          "return_s": 0.5174419310001213,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.2497,
+        6.0967,
+        10.1182,
+        15.3199
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.86,
+      "p95_s": 15.32,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.550866840000026,
+          "compute_s": 1.0424798649999047,
+          "return_s": 0.5182824109999729,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5714221910000106,
+          "compute_s": 2.25133259800009,
+          "return_s": 1.1236101649999455,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.3322258059999967,
+          "compute_s": 2.227797444000089,
+          "return_s": 1.102855653000006,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.779544300000225,
+          "compute_s": 1.170603594999875,
+          "return_s": 0.5481461150000086,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.1877,
+        6.0787,
+        9.7043,
+        14.453
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.997,
+      "p95_s": 14.453,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5486235599998963,
+          "compute_s": 1.1556453240000337,
+          "return_s": 0.5375194480000118,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.563584907999939,
+          "compute_s": 2.3905366330000106,
+          "return_s": 1.2135767879999548,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.3218092199999774,
+          "compute_s": 2.163792363000084,
+          "return_s": 1.1533588459999464,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6591290470000786,
+          "compute_s": 1.1383483529998557,
+          "return_s": 0.5358550180001203,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.3428,
+        6.2985,
+        9.7994,
+        15.2198
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 15.759,
+      "p95_s": 15.22,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5429011680000713,
+          "compute_s": 1.0851595730000554,
+          "return_s": 0.5344904250000582,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5429134389999035,
+          "compute_s": 2.491496126000129,
+          "return_s": 1.0599021289999655,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.2867737799999759,
+          "compute_s": 2.732076745000086,
+          "return_s": 1.1418637849999413,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.857453691999808,
+          "compute_s": 1.12632270600011,
+          "return_s": 0.5080777910000052,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.2817,
+        6.1698,
+        10.2959,
+        14.5606
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.101,
+      "p95_s": 14.561,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.4854323629999726,
+          "compute_s": 1.0564534099999037,
+          "return_s": 0.5333791190000738,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5362852220000605,
+          "compute_s": 2.333631872000069,
+          "return_s": 1.154691560999936,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 1.2961828859999969,
+          "compute_s": 2.232414693999999,
+          "return_s": 1.1260466819999237,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 6.723901624000064,
+          "compute_s": 1.0050228770001013,
+          "return_s": 0.5889459359998455,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.1504,
+        6.1141,
+        9.6518,
+        14.2913
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.832,
+      "p95_s": 14.291,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6556241440000576,
+          "compute_s": 1.147138810999877,
+          "return_s": 2.5371957649999786,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1146839709999767,
+          "compute_s": 2.789939391999951,
+          "return_s": 2.140189183000075,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6022460170001978,
+          "compute_s": 2.5405132359999243,
+          "return_s": 5.039802447000056,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.722783066999909,
+          "compute_s": 1.3502794549999635,
+          "return_s": 1.117705585000067,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.4814,
+        7.1455,
+        13.552,
+        15.1907
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.73,
+      "p95_s": 15.191,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.650030026999957,
+          "compute_s": 1.1892000240000016,
+          "return_s": 0.804605858000059,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6369104030000017,
+          "compute_s": 2.5448066809999546,
+          "return_s": 2.9730459689999407,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.5723416910000196,
+          "compute_s": 2.3361000380000405,
+          "return_s": 2.9724393789999795,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.71490973799996,
+          "compute_s": 1.1113076459998865,
+          "return_s": 0.8504141770001752,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        7.7097,
+        6.2047,
+        12.1216,
+        15.0119
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 15.548,
+      "p95_s": 15.012,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.602239398000165,
+          "compute_s": 1.2936995299999126,
+          "return_s": 0.8089009949999308,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.5980569320001905,
+          "compute_s": 2.4158820849997937,
+          "return_s": 3.12442317,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.5828739519999999,
+          "compute_s": 2.6882660200001283,
+          "return_s": 3.145406969000078,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.776768416000095,
+          "compute_s": 1.2051067180000246,
+          "return_s": 0.8529831710000053,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        7.7688,
+        6.1845,
+        12.7224,
+        15.2859
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 15.826,
+      "p95_s": 15.286,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.7486442500000976,
+          "compute_s": 1.2885723909998887,
+          "return_s": 1.4951583540000684,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1886564919998364,
+          "compute_s": 2.3330286240000078,
+          "return_s": 1.7575872270001582,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6264681740001379,
+          "compute_s": 2.5759920989999046,
+          "return_s": 3.0502000999999836,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.789088487999834,
+          "compute_s": 1.2421226850001403,
+          "return_s": 0.8225335719998839,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        4.5613,
+        6.3082,
+        10.7225,
+        14.0811
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.619,
+      "p95_s": 14.081,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.784310010999889,
+          "compute_s": 1.2993381119999867,
+          "return_s": 1.0885248460001549,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6252425410000342,
+          "compute_s": 2.780402749999894,
+          "return_s": 5.023794887000122,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6087764700000662,
+          "compute_s": 2.733546079000007,
+          "return_s": 4.986920718999954,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.726841024999885,
+          "compute_s": 1.3913034690001496,
+          "return_s": 1.121774152999933,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        8.2408,
+        8.466,
+        16.9301,
+        16.2148
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 17.29,
+      "p95_s": 16.93,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9240590399999746,
+          "compute_s": 1.2572050310000122,
+          "return_s": 0.5010817580000548,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3327437909999844,
+          "compute_s": 2.764218459000176,
+          "return_s": 1.0346194599999308,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.4015169079998486,
+          "compute_s": 2.4673524220002037,
+          "return_s": 0.9617743559999781,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.8990798329998597,
+          "compute_s": 0.9960574149999957,
+          "return_s": 0.4529753010001514,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.6883,
+        4.1674,
+        6.4113,
+        6.383
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 6.923,
+      "p95_s": 6.411,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9266381699999329,
+          "compute_s": 1.1613556209999842,
+          "return_s": 0.4851902160000918,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.34144722799987903,
+          "compute_s": 2.524500259999968,
+          "return_s": 0.9961013330000696,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.36331655499998305,
+          "compute_s": 2.571747815000208,
+          "return_s": 0.8962586549998832,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9151549250000244,
+          "compute_s": 0.9938730080000369,
+          "return_s": 0.4516227209999215,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.641,
+        3.9599,
+        6.3182,
+        6.1672
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 6.706,
+      "p95_s": 6.318,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9211262090000218,
+          "compute_s": 1.1757220399999824,
+          "return_s": 0.45964877699998397,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.35310160699987136,
+          "compute_s": 2.405259435000062,
+          "return_s": 0.9122686230000454,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.34256769900002837,
+          "compute_s": 2.733626713999911,
+          "return_s": 1.0031233409999913,
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.0151851030000216,
+          "compute_s": 1.160833003000107,
+          "return_s": 0.48748236099982023,
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.6626,
+        3.6759,
+        6.5856,
+        9.3194
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 9.859,
+      "p95_s": 9.319,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9593882950000534,
+          "compute_s": 1.0992366359998869,
+          "return_s": 0.3150154620000194,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3591988420000689,
+          "compute_s": 2.3777193180001177,
+          "return_s": 0.6436612029999651,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.36633328800007803,
+          "compute_s": 2.400750673999937,
+          "return_s": 0.6596598119999726,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9473728079999546,
+          "compute_s": 1.0533887090000462,
+          "return_s": 0.3197912369998903,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        2.5242,
+        3.4275,
+        5.787,
+        5.6214
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 6.16,
+      "p95_s": 5.787,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.0537210989998584,
+          "compute_s": 1.257437070000151,
+          "return_s": 0.33023481999998694,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.36231325900007505,
+          "compute_s": 2.6461947420000342,
+          "return_s": 0.647095772999819,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3477464400000372,
+          "compute_s": 2.4845225010001286,
+          "return_s": 0.7346144599998752,
+          "upload_bytes": 39321684,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.8907912120000674,
+          "compute_s": 1.0575869690001127,
+          "return_s": 0.3170135829998344,
+          "upload_bytes": 19660884,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        2.7269,
+        3.7154,
+        6.1742,
+        8.4767
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 9.016,
+      "p95_s": 8.477,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.5819607169999017,
+          "compute_s": 1.0933366770000248,
+          "return_s": 0.5825780709999435,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5519267369998033,
+          "compute_s": 2.4456101440000566,
+          "return_s": 1.3180786259999877,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.525190830999918,
+          "compute_s": 1.0957522790001804,
+          "return_s": 0.5873703150000438,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.552669407999929,
+          "compute_s": 2.523423343000104,
+          "return_s": 1.3002625639999223,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.3552,
+        6.3857,
+        10.479,
+        12.6
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 13.135,
+      "p95_s": 12.6,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6439610989998528,
+          "compute_s": 1.1039633499999582,
+          "return_s": 0.5186296120000407,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.580597889999808,
+          "compute_s": 2.4243908200000988,
+          "return_s": 1.187867413000049,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6581578430000263,
+          "compute_s": 1.198245087000032,
+          "return_s": 0.5299276959999588,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.573425131000022,
+          "compute_s": 2.5171987870000976,
+          "return_s": 1.1235827519999475,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 76637158,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 2,
+      "verified": 4,
+      "latencies_s": [
+        5.344,
+        6.2931,
+        10.5982,
+        12.4041
+      ],
+      "encodings": [
+        "identity",
+        "gzip",
+        "identity",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 12.943,
+      "p95_s": 12.404,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6032577130001755,
+          "compute_s": 1.1116601730000184,
+          "return_s": 0.5323345069998595,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5763689140001134,
+          "compute_s": 2.4939534979998825,
+          "return_s": 1.1519189240000287,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6884789420000743,
+          "compute_s": 1.1160818050000216,
+          "return_s": 0.5070575639999788,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.563359175999949,
+          "compute_s": 2.3911820880000505,
+          "return_s": 1.0609740999998394,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.3047,
+        6.3191,
+        10.4923,
+        12.2441
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 12.784,
+      "p95_s": 12.244,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6227105099999335,
+          "compute_s": 1.1228501400000823,
+          "return_s": 0.5282812840000588,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5911272969999573,
+          "compute_s": 2.4580525430001217,
+          "return_s": 1.2528224220000084,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.6967417460000433,
+          "compute_s": 1.1748483970000052,
+          "return_s": 0.5200155099998938,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.574058015999981,
+          "compute_s": 2.439623069999925,
+          "return_s": 1.3635471180000422,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        5.3318,
+        6.2779,
+        10.5747,
+        12.6052
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 13.145,
+      "p95_s": 12.605,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "down_limited",
+      "limits_mib_s": [
+        [
+          10,
+          48
+        ],
+        [
+          20,
+          48
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.556499627999983,
+          "compute_s": 1.1776064489999953,
+          "return_s": 0.5197161349999533,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5722205960000792,
+          "compute_s": 2.6412385659998563,
+          "return_s": 1.0629611760000444,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 3.661907119000034,
+          "compute_s": 1.1652977059998193,
+          "return_s": 0.5284217630000967,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 2.5920733959999325,
+          "compute_s": 2.892228811999985,
+          "return_s": 1.0911478509999597,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        5.3832,
+        6.3449,
+        10.5938,
+        12.8116
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 13.349,
+      "p95_s": 12.812,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.711561852999921,
+          "compute_s": 1.3549762730001476,
+          "return_s": 1.4381268669999372,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1358740210000633,
+          "compute_s": 2.4367680029999974,
+          "return_s": 1.676661847000105,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6439597229998526,
+          "compute_s": 1.3144079200001215,
+          "return_s": 1.4695459889999256,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1600713039999846,
+          "compute_s": 2.5315606460001163,
+          "return_s": 1.97111542499988,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        4.585,
+        6.3148,
+        8.8712,
+        12.833
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 13.376,
+      "p95_s": 12.833,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.7359432210000705,
+          "compute_s": 1.3010034409999207,
+          "return_s": 0.8913623050000297,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6158585529999527,
+          "compute_s": 2.7392286730000706,
+          "return_s": 3.0395091099999263,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6862022299999353,
+          "compute_s": 1.14198664200012,
+          "return_s": 1.4387844229997881,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.135821339999893,
+          "compute_s": 2.5320520519999263,
+          "return_s": 1.6830609190001269,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        8.0085,
+        6.5008,
+        10.8193,
+        14.0626
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 14.601,
+      "p95_s": 14.063,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.725406661000079,
+          "compute_s": 1.419100194000066,
+          "return_s": 1.138854906000006,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6448400520000632,
+          "compute_s": 2.7238985069998307,
+          "return_s": 5.002835745000084,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.8095908450000024,
+          "compute_s": 1.19036061099996,
+          "return_s": 2.5546262100001513,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.13882098199997,
+          "compute_s": 2.4684564719998434,
+          "return_s": 2.186394706000101,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        8.3042,
+        8.5031,
+        14.1572,
+        14.8501
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.39,
+      "p95_s": 14.85,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 5.68943544800004,
+          "compute_s": 1.4154795899999044,
+          "return_s": 1.208142448999979,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.6302033550000488,
+          "compute_s": 2.725539956000148,
+          "return_s": 5.119067309000002,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.7226831329999186,
+          "compute_s": 1.1612777150000966,
+          "return_s": 2.6267480460001025,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.156268539999928,
+          "compute_s": 2.5879500580001604,
+          "return_s": 2.3076257559998794,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        8.4349,
+        8.5499,
+        14.1179,
+        15.2061
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 15.746,
+      "p95_s": 15.206,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "limits_mib_s": [
+        [
+          48,
+          8
+        ],
+        [
+          12,
+          20
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.67601044800017,
+          "compute_s": 1.4442436659999203,
+          "return_s": 1.4512837380000292,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.1367187240000476,
+          "compute_s": 2.3800535949999357,
+          "return_s": 1.7803844489999392,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 1.6306568219999917,
+          "compute_s": 1.4945308589999513,
+          "return_s": 1.4889921829999366,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 2.14570312800015,
+          "compute_s": 2.611129301999881,
+          "return_s": 2.1653888160001316,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        4.6608,
+        6.3432,
+        9.1505,
+        13.2263
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 13.766,
+      "p95_s": 13.226,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.936786168000026,
+          "compute_s": 1.3131574080000519,
+          "return_s": 0.44186905500009743,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.36670168599994213,
+          "compute_s": 2.573584555000025,
+          "return_s": 0.9445880779999243,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9009091340001305,
+          "compute_s": 1.0768099319998328,
+          "return_s": 0.4452623950000998,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.33696053299991036,
+          "compute_s": 2.769258667000031,
+          "return_s": 0.9659630219998689,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.7461,
+        3.9531,
+        5.0234,
+        7.8792
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 8.418,
+      "p95_s": 7.879,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.8775311899998997,
+          "compute_s": 1.3120824249999714,
+          "return_s": 0.3150688480000099,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3414098019998164,
+          "compute_s": 2.6311996290000934,
+          "return_s": 0.6276549080000677,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.885946014999945,
+          "compute_s": 1.120692771999984,
+          "return_s": 0.320804753999937,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3143132879999939,
+          "compute_s": 3.172362631000169,
+          "return_s": 0.6775482709999778,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        2.5863,
+        3.68,
+        4.7898,
+        7.6688
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 8.209,
+      "p95_s": 7.669,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9551375999999436,
+          "compute_s": 1.3720834299999751,
+          "return_s": 0.3246996750001472,
+          "upload_bytes": 19660884,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3379894019999483,
+          "compute_s": 2.7395449860000554,
+          "return_s": 0.6473723269998573,
+          "upload_bytes": 39321684,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.8801541830000588,
+          "compute_s": 1.0705299769999783,
+          "return_s": 0.32475735399998484,
+          "upload_bytes": 19660884,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.33638908500006437,
+          "compute_s": 2.7276001130001077,
+          "return_s": 0.7635913719998371,
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 117965136,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 0,
+      "verified": 4,
+      "latencies_s": [
+        2.7317,
+        3.7312,
+        4.867,
+        7.356
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 7.895,
+      "p95_s": 7.356,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9803143920000821,
+          "compute_s": 1.5821083769999404,
+          "return_s": 0.5252617090000058,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3589191270000356,
+          "compute_s": 3.0819208279999657,
+          "return_s": 0.9602327889999742,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 1.01584118400001,
+          "compute_s": 1.0752856470001007,
+          "return_s": 0.45390231700002914,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.31386808199999905,
+          "compute_s": 2.690723779999871,
+          "return_s": 0.9454166110001552,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        3.1056,
+        4.5212,
+        5.5768,
+        8.3197
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 8.863,
+      "p95_s": 8.32,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9773789680000391,
+          "compute_s": 1.1942555289999746,
+          "return_s": 0.4803249640001468,
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3529100250000283,
+          "compute_s": 2.494262977000062,
+          "return_s": 0.9115238449999197,
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9093821720000506,
+          "compute_s": 1.1016734759998599,
+          "return_s": 0.4214925129999756,
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.33769874099994013,
+          "compute_s": 2.431731072000048,
+          "return_s": 0.953079389000095,
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.6892,
+        3.7688,
+        5.0172,
+        7.3465
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 7.885,
+      "p95_s": 7.347,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    }
+  ]
+}

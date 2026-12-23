@@ -39,7 +39,8 @@ pets.example.com {
 | 能力 | 环境变量 | 开通与验证 |
 |---|---|---|
 | 百炼图片编辑 | `PET_IMAGE_MODE=live`、`DASHSCOPE_API_KEY` | 默认模型 `qwen-image-2.1-turbo`。切换模型可设置 `QWEN_IMAGE_MODEL`，应选择支持参考图、异步编辑及所需输出张数的模型。默认使用北京服务域名。若使用百炼的业务空间专用域名，将 `DASHSCOPE_BASE_URL` 设为该 HTTPS **域名根地址**，例如 `https://工作空间ID.cn-beijing.maas.aliyuncs.com`，由应用附加路径。API Key 与地域要匹配。[百炼 API 说明](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
-| fal 建模 | `PET_MODEL_MODE=live`、`FAL_KEY` | 采用 Meshy 7.1 队列接口，一张原照走单图，多张原照走多视图。GLB 没有附带 STL 时，应用从同一模型转换出 80 mm 高的 STL。交付仍需主人确认和运营质检。[模型接口](https://fal.ai/models/fal-ai/meshy/v7.1/image-to-3d/api) · [fal 队列](https://fal.ai/docs/documentation/model-apis/inference/queue) |
+| 混元建模 | `PET_MODEL_MODE=live`、`PET_3D_PROVIDER=hunyuan`、`TENCENT_TOKENHUB_API_KEY` | 使用腾讯云 TokenHub 的 `hy-3d-3.1`。选择一张正面原照或已交付肖像，生成带标准贴图的 GLB。应用从同一模型转换出 STL。需要修改造型时，可通过订单售后联系运营。[混元 3.1 API](https://cloud.tencent.com/document/product/1823/137181) |
+| fal 建模 | `PET_MODEL_MODE=live`、`PET_3D_PROVIDER=fal`、`FAL_KEY` | 采用 Meshy 7.1 队列接口，一张原照走单图，多张原照走多视图。GLB 没有附带 STL 时，应用从同一模型转换出 80 mm 高的 STL。交付仍需主人确认和运营质检。[模型接口](https://fal.ai/models/fal-ai/meshy/v7.1/image-to-3d/api) · [fal 队列](https://fal.ai/docs/documentation/model-apis/inference/queue) |
 | Stripe 支付 | `PET_PAYMENT_MODE=stripe`、`STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`、HTTPS 的 `PET_PUBLIC_URL` | 用商户自己的 Stripe 账户开通 Checkout。订单币种为 CNY，付款方式取决于商户账户所在地区、业务资质和 Dashboard 配置。目标客户在中国大陆时，应先核对商户是否可开户，再核对可向客户显示的支付方式。支付宝通过 Stripe 的可用性受能力审核影响。[商户地区](https://stripe.com/global) · [支付宝能力](https://docs.stripe.com/payments/alipay) |
 | 对象存储 | `PET_S3_BUCKET`、`PET_S3_REGION`、必要时设置 `PET_S3_ENDPOINT` | 支持 S3 及兼容签名 V4 的端点，包含使用 S3 兼容接口的 OSS。桶须为私有。应用使用标准 AWS 凭证链，支持实例角色，或 `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和可选的 `AWS_SESSION_TOKEN`。服务账号需有 `private/` 前缀对象的读写删除权限。模型服务需要能读取输入图片的临时签名 URL。 |
 

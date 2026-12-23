@@ -1,0 +1,2841 @@
+{
+  "seed": 42,
+  "interval_s": 0.18,
+  "ablation": [
+    {
+      "round": 1,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        1.1033,
+        0.6698,
+        2.2529,
+        1.3338,
+        2.4008,
+        3.3311,
+        4.4163,
+        1.5109
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.496,
+      "p95_s": 4.416,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        1.1112,
+        0.6312,
+        4.4084,
+        1.0274,
+        1.2008,
+        2.3167,
+        3.4127,
+        3.7125
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 4.974,
+      "p95_s": 4.408,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        1.25,
+        0.9453,
+        2.2112,
+        1.7525,
+        2.3923,
+        4.2696,
+        5.3523,
+        2.2888
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 6.433,
+      "p95_s": 5.352,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        1.4915,
+        0.6902,
+        2.4266,
+        1.3815,
+        1.9478,
+        3.1665,
+        4.3974,
+        2.4119
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.477,
+      "p95_s": 4.397,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        1.1019,
+        0.9389,
+        1.9772,
+        1.7688,
+        2.1053,
+        3.1556,
+        4.2256,
+        2.2897
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 5.314,
+      "p95_s": 4.226,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        2.3629,
+        0.3707,
+        2.5168,
+        2.4685,
+        2.8021,
+        4.9939,
+        4.0134,
+        4.458
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.893,
+      "p95_s": 4.994,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        2.4943,
+        0.6744,
+        3.2289,
+        2.8499,
+        3.2944,
+        5.7142,
+        5.3807,
+        6.1747
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 7.434,
+      "p95_s": 6.175,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        2.5655,
+        0.569,
+        3.2179,
+        3.3315,
+        2.5946,
+        5.6247,
+        5.4327,
+        6.0545
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 7.314,
+      "p95_s": 6.054,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        2.2266,
+        0.4403,
+        2.4728,
+        2.8317,
+        2.1919,
+        4.9512,
+        4.0558,
+        4.5217
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.852,
+      "p95_s": 4.951,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        2.3205,
+        0.3969,
+        2.4448,
+        2.4981,
+        2.8129,
+        4.1364,
+        4.8277,
+        4.4458
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.887,
+      "p95_s": 4.828,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 16024627,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 3,
+      "verified": 8,
+      "latencies_s": [
+        0.7284,
+        0.177,
+        0.7495,
+        0.415,
+        0.749,
+        0.8314,
+        1.0772,
+        0.6742
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.156,
+      "p95_s": 1.077,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 17954400,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 1,
+      "verified": 8,
+      "latencies_s": [
+        0.7065,
+        0.1701,
+        0.7424,
+        0.916,
+        0.5937,
+        0.9994,
+        0.9637,
+        0.99
+      ],
+      "encodings": [
+        "gzip",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.251,
+      "p95_s": 0.999,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.6282,
+        0.1731,
+        0.6191,
+        0.2654,
+        0.569,
+        0.8654,
+        0.895,
+        0.7325
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 1.993,
+      "p95_s": 0.895,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.5482,
+        0.1544,
+        0.5317,
+        0.8839,
+        0.2708,
+        0.8392,
+        0.8453,
+        0.9471
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.207,
+      "p95_s": 0.947,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "large",
+        "small",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large",
+        "small"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.6256,
+        0.1665,
+        0.6523,
+        0.2377,
+        0.3007,
+        0.9985,
+        0.7694,
+        0.8437
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 2.104,
+      "p95_s": 0.999,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.2985,
+        1.3323,
+        2.4188,
+        0.8905,
+        1.9426,
+        3.2952,
+        2.8101,
+        4.2431
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 5.504,
+      "p95_s": 4.243,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 13172652,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 7,
+      "verified": 8,
+      "latencies_s": [
+        0.2916,
+        1.275,
+        2.4411,
+        0.7015,
+        1.4352,
+        3.1916,
+        1.8188,
+        4.0761
+      ],
+      "encodings": [
+        "gzip",
+        "identity",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.344,
+      "p95_s": 4.076,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.3355,
+        1.37,
+        2.5322,
+        0.9019,
+        1.926,
+        3.2318,
+        2.815,
+        4.2055
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 5.466,
+      "p95_s": 4.206,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.3345,
+        3.8554,
+        1.1077,
+        1.4258,
+        1.6193,
+        2.6075,
+        2.8877,
+        3.8568
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.118,
+      "p95_s": 3.857,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.2998,
+        1.3922,
+        2.4862,
+        0.6175,
+        1.4703,
+        3.1976,
+        1.8194,
+        4.1328
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.393,
+      "p95_s": 4.133,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.6002,
+        2.3615,
+        2.974,
+        3.4033,
+        2.6602,
+        6.1207,
+        3.0752,
+        5.4002
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 7.022,
+      "p95_s": 6.121,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.495,
+        2.3486,
+        2.2834,
+        2.8427,
+        2.5105,
+        4.4812,
+        2.816,
+        5.1475
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 6.411,
+      "p95_s": 5.147,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.5528,
+        3.6301,
+        3.5428,
+        4.1486,
+        3.9009,
+        6.2304,
+        4.277,
+        6.9864
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 8.246,
+      "p95_s": 6.986,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.4692,
+        2.0095,
+        2.2534,
+        2.6866,
+        2.0672,
+        4.1394,
+        2.6091,
+        4.7245
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.986,
+      "p95_s": 4.724,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.4419,
+        2.2207,
+        2.332,
+        2.805,
+        2.3055,
+        4.319,
+        2.7422,
+        5.0736
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 6.333,
+      "p95_s": 5.074,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.2598,
+        0.5244,
+        0.6179,
+        0.371,
+        0.5577,
+        1.0507,
+        0.2425,
+        0.7617
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 2.021,
+      "p95_s": 1.051,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.1599,
+        0.5802,
+        0.9398,
+        1.0608,
+        1.1623,
+        1.485,
+        1.6629,
+        2.0853
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 3.346,
+      "p95_s": 2.085,
+      "assignments": [
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.2102,
+        0.6056,
+        1.9759,
+        2.2417,
+        2.3214,
+        2.7553,
+        2.9562,
+        2.6235
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 4.815,
+      "p95_s": 2.956,
+      "assignments": [
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 16109996,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 5,
+      "verified": 8,
+      "latencies_s": [
+        0.1857,
+        0.5226,
+        0.9095,
+        1.1272,
+        1.157,
+        1.4508,
+        0.5128,
+        1.1579
+      ],
+      "encodings": [
+        "gzip",
+        "identity",
+        "identity",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.417,
+      "p95_s": 1.451,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "small",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.206,
+        0.6949,
+        1.3136,
+        1.1196,
+        1.2069,
+        1.3076,
+        0.2494,
+        1.668
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.928,
+      "p95_s": 1.668,
+      "assignments": [
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.3358,
+        0.6392,
+        1.1524,
+        2.2112,
+        0.877,
+        1.7361,
+        2.9908,
+        4.2266
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.483,
+      "p95_s": 4.227,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.294,
+        0.8491,
+        1.1058,
+        2.4194,
+        1.6318,
+        2.5403,
+        3.5435,
+        4.6543
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 5.914,
+      "p95_s": 4.654,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.2759,
+        0.686,
+        1.168,
+        2.3276,
+        0.8251,
+        1.7384,
+        3.1344,
+        5.2136
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 6.476,
+      "p95_s": 5.214,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "original",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.3192,
+        0.8741,
+        1.1931,
+        2.336,
+        1.5618,
+        2.4875,
+        3.4651,
+        4.5904
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 5.852,
+      "p95_s": 4.59,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "original",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "upload_bytes": 13172652,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 7,
+      "verified": 8,
+      "latencies_s": [
+        0.2826,
+        0.6911,
+        1.1766,
+        2.2482,
+        1.1723,
+        1.8022,
+        3.0618,
+        4.1407
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "identity",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.401,
+      "p95_s": 4.141,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.4322,
+        0.3736,
+        2.4,
+        2.2701,
+        2.6795,
+        2.4751,
+        4.5792,
+        4.2577
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.659,
+      "p95_s": 4.579,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.4341,
+        0.2964,
+        2.3311,
+        2.1243,
+        2.6809,
+        2.3525,
+        4.4531,
+        4.4548
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.714,
+      "p95_s": 4.455,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        1.5088,
+        0.5046,
+        2.9739,
+        2.7008,
+        3.3728,
+        3.0985,
+        5.3316,
+        5.6056
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 7.821,
+      "p95_s": 5.606,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.5712,
+        0.5927,
+        2.8668,
+        2.9834,
+        3.2799,
+        3.6671,
+        6.2039,
+        5.127
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 7.287,
+      "p95_s": 6.204,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "asymmetric",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.4426,
+        0.373,
+        2.3078,
+        2.2513,
+        2.6381,
+        2.5329,
+        4.5013,
+        4.2424
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 5.589,
+      "p95_s": 4.501,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.223,
+        0.1211,
+        0.652,
+        0.6513,
+        0.6567,
+        0.7087,
+        0.7754,
+        0.9294
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 2.189,
+      "p95_s": 0.929,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 14094854,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 5,
+      "verified": 8,
+      "latencies_s": [
+        0.2181,
+        0.1013,
+        0.7103,
+        0.5951,
+        0.7621,
+        0.5279,
+        1.1333,
+        0.8855
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "identity",
+        "identity",
+        "identity",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 2.213,
+      "p95_s": 1.133,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "auto",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 18961971,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 1,
+      "verified": 8,
+      "latencies_s": [
+        0.2234,
+        1.2512,
+        0.7489,
+        1.1991,
+        1.2579,
+        1.3478,
+        1.9869,
+        2.4265
+      ],
+      "encodings": [
+        "gzip",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 4.672,
+      "p95_s": 2.426,
+      "assignments": [
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 19423072,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 0,
+      "verified": 8,
+      "latencies_s": [
+        0.1752,
+        0.2145,
+        0.6773,
+        1.1394,
+        1.1911,
+        1.2439,
+        1.8568,
+        2.3432
+      ],
+      "encodings": [
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity",
+        "identity"
+      ],
+      "jobs": 8,
+      "batch_s": 3.602,
+      "p95_s": 2.343,
+      "assignments": [
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "policy": "multidim",
+      "compression": "gzip",
+      "order": [
+        "small",
+        "small",
+        "large",
+        "large",
+        "small",
+        "small",
+        "large",
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "upload_bytes": 11703980,
+      "raw_bytes": 19423072,
+      "gzip_jobs": 8,
+      "verified": 8,
+      "latencies_s": [
+        0.1891,
+        0.2391,
+        0.7356,
+        1.2332,
+        0.171,
+        0.371,
+        0.8431,
+        1.0568
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 8,
+      "batch_s": 2.316,
+      "p95_s": 1.233,
+      "assignments": [
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    }
+  ]
+}

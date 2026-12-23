@@ -3,14 +3,15 @@
 import json
 import math
 import os
+from statistics import median
 import time
 
 from fastapi import HTTPException
 
 from .db import database, pack, setting, uid
+from .transfer import LinkProfile, MIB, MODES
 
-POLICIES = ("adaptive", "round_robin", "shortest_queue")
-MIB = 1024 * 1024
+POLICIES = ("adaptive", "multidim", "round_robin", "shortest_queue")
 MAX_FAILURES = 3
 
 
@@ -37,15 +38,15 @@ def _event(db, job, node, epoch, event, detail, t):
     )
 
 
-def enqueue(db, job_id, target_id, glb_key, input_bytes, stl_key=""):
+def enqueue(db, job_id, target_id, glb_key, input_bytes, stl_key="", expected_bytes=None):
     """In the same transaction, park the original provider job and retain its immutable input."""
     if input_bytes <= 0:
         raise ValueError("GLB 文件为空")
     t = time.time()
     inserted = db.execute(
-        """INSERT INTO processing_tasks(job_id,target_id,glb_key,stl_key,input_bytes,status,created)
-           VALUES(?,?,?,?,?,'queued',?) ON CONFLICT(job_id) DO NOTHING""",
-        (job_id, target_id, glb_key, stl_key, input_bytes, t),
+        """INSERT INTO processing_tasks(job_id,target_id,glb_key,stl_key,input_bytes,expected_bytes,status,created)
+           VALUES(?,?,?,?,?,?,'queued',?) ON CONFLICT(job_id) DO NOTHING""",
+        (job_id, target_id, glb_key, stl_key, input_bytes, expected_bytes or 2 * input_bytes, t),
     ).rowcount
     if inserted:
         db.execute(
@@ -93,6 +94,7 @@ def heartbeat(
     compute_s=None,
     job_id=None,
     epoch=None,
+    profile=None,
 ):
     """Rates are effective MiB/s; compute_s is processing time for recent mesh work."""
     for metric in (read_mbps, write_mbps, compute_s):
@@ -101,9 +103,10 @@ def heartbeat(
     with database(True) as db:
         t = time.time()
         db.execute(
-            """INSERT INTO processing_nodes(node_id,capabilities,last_seen,read_mbps,write_mbps,compute_s)
-               VALUES(?,?,?,COALESCE(?,8.0),COALESCE(?,8.0),COALESCE(?,1.0))
+            """INSERT INTO processing_nodes(node_id,capabilities,last_seen,read_mbps,write_mbps,compute_s,profile)
+               VALUES(?,?,?,COALESCE(?,8.0),COALESCE(?,8.0),COALESCE(?,1.0),?)
                ON CONFLICT(node_id) DO UPDATE SET capabilities=excluded.capabilities,last_seen=excluded.last_seen,
+               profile=excluded.profile,
                read_mbps=COALESCE(?,processing_nodes.read_mbps),write_mbps=COALESCE(?,processing_nodes.write_mbps),
                compute_s=COALESCE(?,processing_nodes.compute_s)""",
             (
@@ -113,6 +116,7 @@ def heartbeat(
                 read_mbps,
                 write_mbps,
                 compute_s,
+                pack(profile or {}),
                 read_mbps,
                 write_mbps,
                 compute_s,
@@ -199,10 +203,22 @@ def _recover(db, t):
         _release(db, task, "节点租约到期，重新分配", t)
 
 
-def _service_times(node, size):
-    # Approximate output volume by GLB size until a particular model is processed.
-    mib = size / MIB
-    return mib / node["read_mbps"], node["compute_s"], mib / node["write_mbps"]
+def _service_times(node, task, policy, mode):
+    mib = task["input_bytes"] / MIB
+    if policy != "multidim":
+        # Preserve the original selection rule for compression-only ablations.
+        return mib / node["read_mbps"], node["compute_s"], mib / node["write_mbps"]
+    link = node["profile"]
+    expected = task["expected_bytes"] or 2 * task["input_bytes"]
+    down = link.down or node["read_mbps"]
+    read = link.fixed_s + mib / down
+    compute = node["compute_s"]
+    if task["stl_key"]:
+        read += link.fixed_s + expected / MIB / down
+    elif link.compute_per_mib is not None:
+        compute = link.compute_per_mib * expected / MIB
+    write, _ = link.upload(expected, link.up or node["write_mbps"], mode)
+    return read, compute, write
 
 
 def _assign(db, t):
@@ -221,16 +237,29 @@ def _assign(db, t):
         )
         return
     policy = setting(db, "processing_policy")
+    mode = setting(db, "processing_compression")
+    for node in nodes.values():
+        node["profile"] = LinkProfile.model_validate_json(node["profile"])
+    if policy == "multidim":
+        # A blanket 1 s prior can leave an idle node unused after its peer
+        # finishes a small model. Borrow a per-MiB cost only for this decision.
+        samples = [n["profile"].compute_per_mib for n in nodes.values()
+                   if n["profile"].compute_per_mib is not None]
+        if samples:
+            prior = median(samples)
+            for node in nodes.values():
+                if node["profile"].compute_per_mib is None:
+                    node["profile"].compute_per_mib = prior
     cursor = setting(db, "processing_rr_cursor") if policy == "round_robin" else ""
     previous_cursor = cursor
     wait = dict.fromkeys(nodes, 0.0)
     counts = dict.fromkeys(nodes, 0)
     for active in db.all(
-        "SELECT node_id,input_bytes,started FROM processing_tasks WHERE status='running'"
+        "SELECT node_id,input_bytes,expected_bytes,stl_key,compression,started FROM processing_tasks WHERE status='running'"
     ):
         node = active["node_id"]
         if node in nodes:
-            duration = sum(_service_times(nodes[node], active["input_bytes"]))
+            duration = sum(_service_times(nodes[node], active, policy, active["compression"]))
             wait[node] += max(0.01, duration - max(0.0, t - active["started"]))
             counts[node] += 1
     pending = db.all(
@@ -238,7 +267,7 @@ def _assign(db, t):
            WHERE p.status IN ('assigned','queued') AND o.payment_status='paid' ORDER BY p.created,p.job_id"""
     )
     for task in pending:
-        size = task["input_bytes"]
+        costs = {n: _service_times(row, task, policy, mode) for n, row in nodes.items()}
         if policy == "round_robin":
             if (
                 task["policy"] == policy
@@ -255,27 +284,28 @@ def _assign(db, t):
             chosen = min(
                 nodes,
                 key=lambda n: (
-                    wait[n] + sum(_service_times(nodes[n], size)),
+                    wait[n] + sum(costs[n]),
                     counts[n],
                     n,
                 ),
             )
-        read, compute, write = _service_times(nodes[chosen], size)
+        read, compute, write = costs[chosen]
         service = read + compute + write
         estimate = wait[chosen] + service
         if (
             task["node_id"] != chosen
             or task["status"] == "queued"
             or task["policy"] != policy
+            or task["compression"] != mode
         ):
             reason = (
                 f"排队 {wait[chosen]:.2f}s，读取 {read:.2f}s，处理 {compute:.2f}s，"
                 f"写回 {write:.2f}s，前序任务 {counts[chosen]} 个"
             )
             db.execute(
-                """UPDATE processing_tasks SET status='assigned',node_id=?,policy=?,estimate_s=?,reason=?
+                """UPDATE processing_tasks SET status='assigned',node_id=?,policy=?,estimate_s=?,reason=?,compression=?
                    WHERE job_id=?""",
-                (chosen, policy, estimate, reason, task["job_id"]),
+                (chosen, policy, estimate, reason, mode, task["job_id"]),
             )
             _event(db, task["job_id"], chosen, task["epoch"], "assigned", reason, t)
         wait[chosen] += service
@@ -298,6 +328,7 @@ def _grant(task):
                 "glb_key",
                 "stl_key",
                 "input_bytes",
+                "compression",
             )
         },
         "lease_seconds": _lease_seconds(),
@@ -357,7 +388,7 @@ def validate(node_id, job_id, epoch):
         return _grant(_held(db, node_id, job_id, epoch, time.time()))
 
 
-def complete(node_id, job_id, epoch, stl_key):
+def complete(node_id, job_id, epoch, stl_key, *, encoding="identity", wire_bytes=0, output_bytes=0):
     with database(True) as db:
         t = time.time()
         task = _held(db, node_id, job_id, epoch, t)
@@ -375,8 +406,9 @@ def complete(node_id, job_id, epoch, stl_key):
             (pack(outputs), job_id),
         )
         db.execute(
-            "UPDATE processing_tasks SET status='done',lease=0,finished=? WHERE job_id=?",
-            (t, job_id),
+            """UPDATE processing_tasks SET status='done',lease=0,finished=?,encoding=?,
+               wire_bytes=?,output_bytes=? WHERE job_id=?""",
+            (t, encoding, wire_bytes, output_bytes, job_id),
         )
         _event(db, job_id, node_id, epoch, "completed", "模型已归档，等待看样和质检", t)
     return {"ok": True}
@@ -389,14 +421,20 @@ def fail(node_id, job_id, epoch, reason):
     return {"ok": True}
 
 
-def set_policy(policy):
+def set_policy(policy, compression=None):
     if policy not in POLICIES:
         raise HTTPException(422, "不支持的调度策略")
+    if compression is not None and compression not in MODES:
+        raise HTTPException(422, "不支持的压缩策略")
+    result = {"policy": policy}
     with database(True) as db:
+        if compression is not None:
+            db.execute("UPDATE settings SET value=? WHERE key='processing_compression'", (pack(compression),))
+            result["compression"] = compression
         db.execute(
             "UPDATE settings SET value=? WHERE key='processing_policy'", (pack(policy),)
         )
-    return {"policy": policy}
+    return result
 
 
 def snapshot():
@@ -408,10 +446,12 @@ def snapshot():
                WHERE p.node_id=n.node_id AND p.status='running') AS running FROM processing_nodes n ORDER BY node_id"""
         )
         for node in nodes:
+            node["profile"] = json.loads(node["profile"])
             node["online"] = node["last_seen"] >= cutoff
             node["capabilities"] = json.loads(node["capabilities"])
         tasks = db.all(
-            """SELECT job_id,target_id,status,node_id,epoch,input_bytes,policy,estimate_s,reason,created,started,finished
+            """SELECT job_id,target_id,status,node_id,epoch,input_bytes,policy,estimate_s,reason,created,started,finished,
+               expected_bytes,compression,encoding,wire_bytes,output_bytes
                FROM processing_tasks ORDER BY created DESC,job_id DESC LIMIT 100"""
         )
         events = db.all(
@@ -421,6 +461,7 @@ def snapshot():
         return {
             "enabled": os.getenv("PET_DISTRIBUTED") == "1",
             "policy": setting(db, "processing_policy"),
+            "compression": setting(db, "processing_compression"),
             "nodes": nodes,
             "tasks": tasks,
             "events": events,

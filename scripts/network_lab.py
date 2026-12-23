@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import secrets
 import signal
 import socket
@@ -24,6 +25,7 @@ import trimesh
 from server import scheduler, storage
 from server.db import database, initialize, now
 from server.mesh_files import stl_from_glb
+from server.transfer import estimate_stl_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 MESHES = {"small": "sample-cat.glb", "large": "studio-corgi.glb"}
@@ -36,6 +38,7 @@ WORKERS = ("worker-a", "worker-b")
 class Mesh:
     key: str
     size: int
+    expected: int
     stl: bytes
 
 
@@ -119,7 +122,7 @@ class Cluster:
                 VALUES(?,?,'model','{}','processing','postprocess','lab:completed',?)""",
                 (ident, ident, now()),
             )
-            scheduler.enqueue(db, ident, ident, mesh.key, mesh.size)
+            scheduler.enqueue(db, ident, ident, mesh.key, mesh.size, expected_bytes=mesh.expected)
         return ident
 
     def completed(self, ids):
@@ -160,7 +163,7 @@ class Cluster:
 
 
 @contextmanager
-def cluster(policy, limits):
+def cluster(policy, limits, compression="off", *, payloads=None, worker_args=None):
     with (
         tempfile.TemporaryDirectory(prefix="tail-network-lab-") as tmp,
         ExitStack() as stack,
@@ -191,7 +194,7 @@ def cluster(policy, limits):
         }
         stack.enter_context(patch.dict(os.environ, isolated))
         initialize()
-        scheduler.set_policy(policy)
+        scheduler.set_policy(policy, compression)
         with database(True) as db:
             db.execute(
                 "INSERT INTO users VALUES ('owner','owner@lab.invalid','课设','owner','',?)",
@@ -209,10 +212,14 @@ def cluster(policy, limits):
         port = listener.getsockname()[1]
         url = f"http://127.0.0.1:{port}"
         lab = Cluster(directory, url, token)
-        for size, filename in MESHES.items():
-            data = (ROOT / "web" / "public" / "media" / filename).read_bytes()
+        if payloads is None:
+            payloads = {}
+            for size, filename in MESHES.items():
+                data = (ROOT / "web" / "public" / "media" / filename).read_bytes()
+                payloads[size] = (data, stl_from_glb(data))
+        for size, (data, reference) in payloads.items():
             lab.meshes[size] = Mesh(
-                storage.put(data, "glb"), len(data), stl_from_glb(data)
+                storage.put(data, "glb"), len(data), estimate_stl_bytes(data), reference
             )
         output = stack.enter_context((directory / "coordinator.log").open("w"))
         fd = listener.fileno()
@@ -252,7 +259,7 @@ def cluster(policy, limits):
             lab.spawn(
                 stack,
                 name,
-                ["server.processing_node"],
+                worker_args or ["server.processing_node"],
                 {
                     "PET_COORDINATOR_URL": url,
                     "PET_NODE_ID": name,
@@ -263,23 +270,37 @@ def cluster(policy, limits):
         yield lab
 
 
-def batch(policy):
-    with cluster(policy, ((1, 2), (6, 12))) as lab:
+def batch(policy, limits=((1, 2), (6, 12)), compression="off", order=BATCH,
+          *, payloads=None, worker_args=None, collect=None):
+    with cluster(policy, limits, compression, payloads=payloads, worker_args=worker_args) as lab:
         wait_for(
-            lambda: lab.rates()["worker-b"] > lab.rates()["worker-a"] * 2,
+            lambda: all(n["profile"].get("up") for n in lab.snapshot()["nodes"]),
             "初始链路采样",
         )
         t0 = time.monotonic()
         ids = []
-        for i, size in enumerate(BATCH):
+        for i, size in enumerate(order):
             time.sleep(max(0, t0 + i * INTERVAL - time.monotonic()))
             ids.append(lab.add(size))
         tasks = lab.completed(ids)
         for task in tasks:
             lab.verify_order(task["job_id"])
+            if task["epoch"] != 1 or not task["wire_bytes"]:
+                raise RuntimeError("本轮发生重试或缺失上传记录，无法比较流量")
         durations = sorted(t["finished"] - t["created"] for t in tasks)
         return {
+            **(collect(lab, tasks) if collect else {}),
             "policy": policy,
+            "compression": compression,
+            "order": order,
+            "limits_mib_s": limits,
+            "upload_bytes": sum(t["wire_bytes"] for t in tasks),
+            "raw_bytes": sum(t["output_bytes"] for t in tasks),
+            "gzip_jobs": sum(t["encoding"] == "gzip" for t in tasks),
+            "verified": len(tasks),
+            "latencies_s": [round(t["finished"] - t["created"], 4) for t in tasks],
+            "encodings": [t["encoding"] for t in tasks],
+            **({"estimated_s": round(tasks[0]["estimate_s"], 4)} if len(tasks) == 1 else {}),
             "jobs": len(tasks),
             "batch_s": round(
                 max(t["finished"] for t in tasks) - min(t["created"] for t in tasks), 3
@@ -287,6 +308,39 @@ def batch(policy):
             "p95_s": round(durations[math.ceil(len(tasks) * 0.95) - 1], 3),
             "assignments": [t["node_id"] for t in tasks],
         }
+
+
+SCENARIOS = {
+    "original": ((1, 2), (6, 12)),
+    "asymmetric": ((8, 2), (2, 4)),
+    "fast": ((64, 64), (64, 64)),
+}
+
+
+def ablations(repeats, seed):
+    rng = random.Random(seed)
+    for repeat in range(1, repeats + 1):
+        order = list(BATCH)
+        if repeat > 1:
+            rng.shuffle(order)
+        for scenario, limits in SCENARIOS.items():
+            variants = [(p, c) for p in ("adaptive", "multidim") for c in ("off", "auto")]
+            variants.append(("multidim", "gzip"))
+            rng.shuffle(variants)
+            for policy, compression in variants:
+                result = batch(policy, limits, compression, order)
+                yield {"round": repeat, "scenario": scenario, **result}
+
+
+def single_order(repeats, seed):
+    """Isolate placement with empty queues and opposite link advantages."""
+    rng = random.Random(seed)
+    for repeat in range(1, repeats + 1):
+        policies = ["adaptive", "multidim"]
+        rng.shuffle(policies)
+        for policy in policies:
+            result = batch(policy, ((8, 1.5), (1, 8)), "off", ("large",))
+            yield {"round": repeat, "scenario": "single", **result}
 
 
 def network_change():
@@ -418,9 +472,10 @@ def failover():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--scenario", choices=["all", "batch", "network", "failover"], default="all"
+        "--scenario", choices=["all", "batch", "network", "failover", "ablation", "single"], default="all"
     )
     parser.add_argument("--output", type=Path, help="write JSON measurements")
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--repeats", type=int, default=1, help="rounds per batch policy"
     )
@@ -428,6 +483,15 @@ def main():
     if args.repeats < 1:
         parser.error("--repeats must be positive")
     measurements = {}
+    if args.scenario in {"ablation", "single"}:
+        run = ablations if args.scenario == "ablation" else single_order
+        measurements = {"seed": args.seed, "interval_s": INTERVAL, args.scenario: []}
+        for result in run(args.repeats, args.seed):
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+            measurements[args.scenario].append(result)
+            if args.output:
+                args.output.write_text(json.dumps(measurements, indent=2) + "\n")
+        return
     if args.scenario in {"all", "batch"}:
         measurements["batch"] = []
         for _ in range(args.repeats):

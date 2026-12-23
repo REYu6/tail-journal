@@ -50,7 +50,8 @@ class Role(Body):
 
 
 class SchedulingPolicy(Body):
-    policy: str = Field(pattern=r"^(adaptive|round_robin|shortest_queue)$")
+    policy: str = Field(pattern=r"^(adaptive|multidim|round_robin|shortest_queue)$")
+    compression: str | None = Field(default=None, pattern=r"^(off|gzip|auto)$")
 
 
 @router.get("/scheduler")
@@ -60,10 +61,10 @@ def scheduler_status(user=Depends(staff)):
 
 @router.post("/scheduler/policy")
 def change_policy(body: SchedulingPolicy, user=Depends(admin)):
-    scheduler.set_policy(body.policy)
+    result = scheduler.set_policy(body.policy, body.compression)
     with database(True) as db:
-        log(db, user["id"], "scheduler_policy", note=body.policy)
-    return {"policy": body.policy}
+        log(db, user["id"], "scheduler_policy", note=pack(result))
+    return result
 
 
 def get_order(db, ident):
@@ -286,7 +287,7 @@ def resume(db, job, b, user):
     external = job["external_id"]
     outputs = job["outputs"]
     if b.external_id:
-        if not b.external_id.startswith(("demo:", "dash:", "fal:")):
+        if not b.external_id.startswith(("demo:", "dash:", "fal:", "hunyuan:")):
             fail(422, "请填写有效的供应商任务号")
         external = b.external_id
     elif job["stage"] == "rejected" or not external:

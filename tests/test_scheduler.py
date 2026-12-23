@@ -113,6 +113,63 @@ class SchedulerTest(unittest.TestCase):
         scheduler.complete("A", "small", small["epoch"], "ready.stl")
         self.assertEqual(scheduler.claim("A")["job_id"], "large")
 
+    def test_asymmetric_links_reverse_choice_and_compression_can_reverse_it_back(self):
+        scheduler.heartbeat("A", read_mbps=8, write_mbps=2)
+        scheduler.heartbeat("B", read_mbps=2, write_mbps=4)
+        for index, (policy, mode, expected) in enumerate((
+            ("adaptive", "off", "A"),
+            ("multidim", "off", "B"),
+            ("multidim", "auto", "A"),
+        )):
+            scheduler.set_policy(policy, mode)
+            ident = f"model-{index}"
+            self.seed(ident, 2)
+            grant = scheduler.claim(expected)
+            self.assertIsNotNone(grant, (policy, mode))
+            self.assertEqual(grant["compression"], mode)
+            scheduler.complete(expected, ident, grant["epoch"], "ready.stl")
+
+    def test_fixed_cost_changes_small_task_and_existing_stl_adds_a_get(self):
+        scheduler.set_policy("multidim")
+        scheduler.heartbeat("A", profile={"fixed_s": .15, "down": 100, "up": 100})
+        scheduler.heartbeat("B", profile={"fixed_s": .01, "down": 20, "up": 20})
+        self.seed("small")
+        self.assertIsNotNone(scheduler.claim("B"))
+        scheduler.complete("B", "small", 1, "result.stl")
+        self.seed("large", 10)
+        self.assertIsNotNone(scheduler.claim("A"))
+        scheduler.complete("A", "large", 1, "result.stl")
+        self.seed("existing")
+        with database(True) as db:
+            db.execute("UPDATE processing_tasks SET stl_key='source.stl' WHERE job_id='existing'")
+        self.assertIsNotNone(scheduler.claim("B"))
+        row = next(t for t in scheduler.snapshot()["tasks"] if t["job_id"] == "existing")
+        # Three HTTP calls, GLB + two copies of STL, one second of compute.
+        self.assertAlmostEqual(row["estimate_s"], 3 * .01 + 5 / 20 + 1)
+
+    def test_compression_is_pinned_at_claim_and_settings_survive_restart(self):
+        scheduler.heartbeat("A")
+        scheduler.set_policy("multidim", "gzip")
+        self.seed("first")
+        self.seed("second")
+        self.assertEqual(scheduler.claim("A")["compression"], "gzip")
+        scheduler.set_policy("adaptive", "off")
+        initialize()
+        self.assertEqual(scheduler.validate("A", "first", 1)["compression"], "gzip")
+        scheduler.complete("A", "first", 1, "ok.stl")
+        self.assertEqual(scheduler.claim("A")["compression"], "off")
+
+    def test_cold_node_borrows_peer_cost_without_persisting_it(self):
+        scheduler.set_policy("multidim")
+        scheduler.heartbeat("A", read_mbps=64, write_mbps=64,
+                            compute_s=.1, profile={"compute_per_mib": .05})
+        self.seed("active")
+        self.assertIsNotNone(scheduler.claim("A"))
+        scheduler.heartbeat("B", read_mbps=64, write_mbps=64)
+        self.seed("next")
+        self.assertIsNotNone(scheduler.claim("B"))
+        self.assertEqual(scheduler.snapshot()["nodes"][1]["profile"], {})
+
     def test_competing_claims_and_revoked_order(self):
         self.seed("one")
         scheduler.heartbeat("A")

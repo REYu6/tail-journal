@@ -1,3 +1,4 @@
+import json
 import os
 
 from fastapi import APIRouter, Depends, Request
@@ -73,6 +74,8 @@ def create_order(b: OrderInput, user=Depends(authenticated)):
         else:
             if bool(b.photo_ids) == bool(b.candidate_id):
                 fail(422, "请选择原照或已交付肖像作为建模参考")
+            if providers.model_provider() == "hunyuan" and len(b.photo_ids) > 1:
+                fail(422, "混元建模请选择一张正面参考图")
             if len(b.photo_ids) < 2 and not b.accept_inference:
                 fail(422, "请先确认单张照片无法还原未展示的角度")
             if b.photo_ids:
@@ -130,6 +133,11 @@ def pay(ident: str, request: Request, user=Depends(authenticated)):
             fail(409, "请先补充建模照片")
         if o["payment_channel"] != providers.payment_mode():
             fail(409, "订单支付渠道已切换，请联系客服处理")
+        if o["kind"] == "model" and providers.model_provider() == "hunyuan":
+            if len(json.loads(o["photo_ids"])) > 1:
+                fail(409, "混元建模需要一张正面参考图，请联系客服更换")
+            if not os.getenv("TENCENT_TOKENHUB_API_KEY", "").strip():
+                fail(503, "混元建模服务尚未配置，请联系运营")
         if providers.payment_mode() == "demo":
             apply_paid(db, o, "demo_" + ident)
             log(db, user["id"], "demo_payment", ident)
@@ -263,6 +271,8 @@ def revise(ident: str, b: Revision, user=Depends(authenticated)):
             or o["revision_count"] >= 1
         ):
             fail(409, "此订单暂不可修改，或已经用过修改机会")
+        if providers.model_provider() == "hunyuan":
+            fail(409, "混元图生 3D 请通过售后入口提交修改意见")
         if b.photo_ids:
             photos_for(db, o["pet_id"], b.photo_ids)
             db.execute(
@@ -351,6 +361,8 @@ def supplement(ident: str, b: Supplement, user=Depends(authenticated)):
         ):
             fail(409, "此订单当前无需补充资料")
         photos_for(db, o["pet_id"], b.photo_ids)
+        if providers.model_provider() == "hunyuan" and len(b.photo_ids) > 1:
+            fail(422, "混元建模请选择一张正面参考图")
         if len(b.photo_ids) == 1 and not b.accept_inference:
             fail(422, "请先确认缺少角度时的推测补全")
         paid = o["payment_status"] == "paid"

@@ -1,4 +1,5 @@
 """Offline contract tests for the provider boundaries and printable demo files."""
+import base64
 import hashlib
 import hmac
 import io
@@ -93,6 +94,42 @@ class ProviderContracts(unittest.TestCase):
             files = providers.poll_model("model", task)["outputs"]
         self.assertEqual([item["kind"] for item in files], ["glb","stl"])
         self.assertTrue(inspect_stl(storage.read(files[1]["key"]))["passed"])
+
+    @patch.dict(os.environ, {
+        "PET_MODEL_MODE": "live", "PET_3D_PROVIDER": "hunyuan",
+        "TENCENT_TOKENHUB_API_KEY": "test-key",
+    })
+    def test_hunyuan_submit_poll_and_glb_archive(self):
+        root = "https://tokenhub.tencentmaas.com/v1/api/3d"
+        remote = "1472100000000320"
+        headers = {"Authorization": "Bearer test-key"}
+        with patch.object(providers, "_json", return_value={"id": remote}) as request:
+            task = providers.submit_model("model", [self.photo_key], "keep the ears")
+            request.assert_called_once_with(root + "/submit", headers, {
+                "model": "hy-3d-3.1",
+                "generate_type": "Normal",
+                "image_base64": base64.b64encode(self.photo).decode("ascii"),
+            })
+        self.assertEqual(task, "hunyuan:" + remote)
+        with patch.object(providers, "_json") as request:
+            with self.assertRaises(providers.ProviderError):
+                providers.submit_model("model", [self.photo_key] * 2, "")
+            request.assert_not_called()
+        url = "https://hunyuan-prod.cos.ap-guangzhou.tencentcos.cn/output/dog.glb"
+        completed = {"status": "completed", "data": [{"type": "glb", "url": url}]}
+        with (
+            patch.dict(os.environ, {"PET_3D_PROVIDER": "fal"}),
+            patch.object(providers, "_json", side_effect=[{"status": "in_progress"}, completed]) as request,
+            patch.object(providers, "_download", return_value=demo_mesh()[0]) as download,
+        ):
+            self.assertEqual(providers.poll_model("model", task), {"status": "pending"})
+            report = providers.poll_model("model", task)
+            request.assert_called_with(root + "/query", headers, {"model": "hy-3d-3.1", "id": remote})
+            download.assert_called_once_with(url, ("tencentcos.cn",), 200 * 1024 * 1024)
+        self.assertEqual(report["status"], "succeeded")
+        glb, stl = report["outputs"]
+        self.assertEqual((glb["kind"], stl["kind"]), ("glb", "stl"))
+        self.assertTrue(inspect_stl(storage.read(stl["key"]))["passed"])
 
     @patch.dict(os.environ, {"PET_PAYMENT_MODE":"stripe","STRIPE_WEBHOOK_SECRET":"secret"})
     def test_webhook_requires_authentic_recent_paid_cny_event(self):

@@ -3,6 +3,7 @@
 import hmac
 import os
 import time
+import zlib
 from typing import Annotated, Literal
 
 import numpy as np
@@ -13,9 +14,8 @@ from starlette.concurrency import run_in_threadpool
 from . import scheduler, storage
 from .db import database
 from .mesh_files import inspect_stl
+from .transfer import LinkProfile, MAX_MODEL_BYTES
 
-MIB = 1024 * 1024
-MAX_MODEL_BYTES = 200 * MIB
 PROBE_BYTES = 128 * 1024
 NodeID = Annotated[str, Field(pattern=r"^[A-Za-z0-9_.-]{1,80}$")]
 Epoch = Annotated[int, Field(ge=1)]
@@ -40,6 +40,7 @@ class Node(BaseModel):
 
 
 class Heartbeat(Node):
+    profile: LinkProfile | None = None
     capabilities: list[Literal["model"]] = Field(
         default_factory=lambda: ["model"], max_length=1
     )
@@ -74,6 +75,7 @@ def claim(body: Node):
             "job_id": job["job_id"],
             "epoch": job["epoch"],
             "has_stl": bool(job["stl_key"]),
+            "compression": job["compression"],
             "input_bytes": job["input_bytes"],
             "lease_seconds": job["lease_seconds"],
         }
@@ -113,32 +115,61 @@ def valid_mesh(data):
     return data.lstrip()[:5].lower() == b"solid" and inspect_stl(data)["faces"] > 0
 
 
-def publish(job_id, node_id, epoch, data):
+def decode_gzip(data):
+    # Bound the decoded size even when the header or the compressed size lies.
+    stream = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    try:
+        decoded = stream.decompress(data, MAX_MODEL_BYTES + 1)
+    except zlib.error as exc:
+        raise HTTPException(422, "gzip 数据损坏") from exc
+    if len(decoded) > MAX_MODEL_BYTES:
+        raise HTTPException(413, "解压后文件超过大小限制")
+    if not stream.eof or stream.unused_data:
+        raise HTTPException(422, "gzip 文件不完整或包含多余内容")
+    return decoded
+
+
+def publish(job_id, node_id, epoch, data, encoding):
     scheduler.validate(node_id, job_id, epoch)
+    wire_bytes = len(data)
+    decode_s = 0
+    if encoding == "gzip":
+        start = time.monotonic()
+        data = decode_gzip(data)
+        decode_s = time.monotonic() - start
     if not valid_mesh(data):
         raise HTTPException(422, "请提交有效的 STL 文件")
     started_write = time.monotonic()
     key = storage.put(data, "stl")
     storage_seconds = time.monotonic() - started_write
     try:
-        scheduler.complete(node_id, job_id, epoch, key)
+        scheduler.complete(node_id, job_id, epoch, key, encoding=encoding,
+                           wire_bytes=wire_bytes, output_bytes=len(data))
     except HTTPException:
         # A stale lease is a definitive rejection. A database transport error
         # can instead arrive after commit: preserve the blob in that case.
         storage.remove(key)
         raise
-    return storage_seconds
+    return storage_seconds, decode_s
 
 
 @router.put("/tasks/{job_id}/result")
 async def result(job_id: str, node_id: NodeID, epoch: Epoch, request: Request):
     await run_in_threadpool(scheduler.validate, node_id, job_id, epoch)
+    encoding = request.headers.get("content-encoding", "identity").lower()
+    if encoding not in ("identity", "gzip"):
+        raise HTTPException(415, "不支持的传输编码")
+    receive_start = time.monotonic()
     data = await read_limited(request, MAX_MODEL_BYTES)
     # Time excluded from upload throughput includes mesh checks and the final commit.
     after_upload = time.monotonic()
-    storage_seconds = await run_in_threadpool(publish, job_id, node_id, epoch, data)
+    storage_seconds, decode_s = await run_in_threadpool(
+        publish, job_id, node_id, epoch, data, encoding
+    )
     return {
         "ok": True,
+        "decode_s": decode_s,
+        "receive_s": after_upload - receive_start,
         "finalize_seconds": time.monotonic() - after_upload - storage_seconds,
     }
 
@@ -172,10 +203,13 @@ def probe_download():
 
 @router.put("/probe")
 async def probe_upload(request: Request):
+    receive_start = time.monotonic()
     data = await read_limited(request, PROBE_BYTES)
+    receive_s = time.monotonic() - receive_start
     if len(data) != PROBE_BYTES:
         raise HTTPException(422, "链路探测块大小无效")
     key = await run_in_threadpool(storage.put, data, "glb")
     started_cleanup = time.monotonic()
     await run_in_threadpool(storage.remove, key)
-    return {"ok": True, "finalize_seconds": time.monotonic() - started_cleanup}
+    return {"ok": True, "receive_s": receive_s,
+            "finalize_seconds": time.monotonic() - started_cleanup}

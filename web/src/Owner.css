@@ -664,8 +664,9 @@
 .ow-create-aside > div {
   padding: 20px;
 }
-.ow-corgi-sample {
-  background: var(--sample-backdrop);
+.ow-create-aside > .ow-puppy-sample {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
 }
 .ow-model-compare {
   display: grid;

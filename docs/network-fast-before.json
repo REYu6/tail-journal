@@ -1,0 +1,529 @@
+{
+  "seed": 42,
+  "interval_s": 0.18,
+  "shapes": {
+    "down": [
+      64,
+      512,
+      384
+    ],
+    "up": [
+      24,
+      768,
+      512
+    ]
+  },
+  "ablation": [
+    {
+      "round": 1,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.393148463000216,
+          "compute_s": 2.6525442219999604,
+          "return_s": 0.697682187999817,
+          "decision": {
+            "up_mib_s": 18.462046534744566,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 2.073442148353026,
+            "gzip_s": 2.2844052539032838
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.04901435600049808,
+            "fixed_s": 0.04224370899964924,
+            "before": null,
+            "after": 18.462046534744566
+          },
+          "upload": {
+            "size": 39321684,
+            "elapsed_s": 0.5476147599997603,
+            "fixed_s": 0.04224370899964924,
+            "before": 18.462046534744566,
+            "after": 54.69370745954835
+          },
+          "upload_bytes": 39321684,
+          "job": "lab-001-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.963479297000049,
+          "compute_s": 1.1951989199997115,
+          "return_s": 0.5128464490003353,
+          "decision": {
+            "up_mib_s": 5.874612827840916,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 3.220631355372349,
+            "gzip_s": 2.346862757264173
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.05019601699996201,
+            "fixed_s": 0.028918019000229833,
+            "before": null,
+            "after": 5.874612827840916
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.13431810299971403,
+            "fixed_s": 0.028918019000229833,
+            "before": 5.874612827840916,
+            "after": 55.405523927850275
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-002-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9554079079998701,
+          "compute_s": 1.1035979010002848,
+          "return_s": 0.41778579499987245,
+          "decision": {
+            "up_mib_s": 21.285090213107996,
+            "ratio": 0.4923937713075363,
+            "codec_per_mib": 0.021130501712258998,
+            "raw_s": 0.8938086225982678,
+            "gzip_s": 0.842855842936281
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.055824282000230596,
+            "fixed_s": 0.01290654885015101,
+            "before": 55.405523927850275,
+            "after": 21.285090213107996
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.12457652699958999,
+            "fixed_s": 0.01290654885015101,
+            "before": 21.285090213107996,
+            "after": 57.80380088472315
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.327200200000334,
+          "compute_s": 2.2069001759996354,
+          "return_s": 0.6282469880002282,
+          "decision": {
+            "up_mib_s": 21.511679713136065,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 1.7612072002346404,
+            "gzip_s": 2.1017503574507344
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.052263309999943885,
+            "fixed_s": 0.017964431249788502,
+            "before": 54.69370745954835,
+            "after": 21.511679713136065
+          },
+          "upload": {
+            "size": 39321684,
+            "elapsed_s": 0.5037954499998705,
+            "fixed_s": 0.017964431249788502,
+            "before": 21.511679713136065,
+            "after": 57.70096069052893
+          },
+          "upload_bytes": 39321684,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 96785450,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 2,
+      "verified": 4,
+      "latencies_s": [
+        3.7983,
+        2.728,
+        5.2558,
+        6.6466
+      ],
+      "encodings": [
+        "identity",
+        "gzip",
+        "gzip",
+        "identity"
+      ],
+      "jobs": 4,
+      "batch_s": 7.188,
+      "p95_s": 6.647,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-b",
+        "worker-a"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "traces": [
+        {
+          "node": "worker-a",
+          "download_bytes": 67108864,
+          "get_s": 0.9443303449997984,
+          "compute_s": 1.1430978560001677,
+          "return_s": 0.42559689700010495,
+          "decision": {
+            "up_mib_s": 5.849245934002081,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 3.234755965512186,
+            "gzip_s": 2.3547585757911125
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.050571146000038425,
+            "fixed_s": 0.029200870000295254,
+            "before": null,
+            "after": 5.849245934002081
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.13076775600029578,
+            "fixed_s": 0.029200870000295254,
+            "before": 5.849245934002081,
+            "after": 57.41008569797915
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 25165824,
+          "get_s": 0.3576206729999285,
+          "compute_s": 2.3604692399999294,
+          "return_s": 0.9221932609998476,
+          "decision": {
+            "up_mib_s": 5.049306273843413,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 7.456238632200451,
+            "gzip_s": 5.2391906361195675
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.05421584299983806,
+            "fixed_s": 0.029459967000093457,
+            "before": null,
+            "after": 5.049306273843413
+          },
+          "upload": {
+            "size": 18657695,
+            "elapsed_s": 0.26588963499989404,
+            "fixed_s": 0.029459967000093457,
+            "before": 5.049306273843413,
+            "after": 50.68534365679056
+          },
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.3385272890000124,
+          "compute_s": 2.3951188940000065,
+          "return_s": 0.8960494940001809,
+          "decision": {
+            "up_mib_s": 22.43553381540533,
+            "ratio": 0.4923937713075363,
+            "codec_per_mib": 0.018595234344103442,
+            "raw_s": 1.6835672276166858,
+            "gzip_s": 1.5324468882615307
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.046800509999684436,
+            "fixed_s": 0.012107996149984502,
+            "before": 57.41008569797915,
+            "after": 22.43553381540533
+          },
+          "upload": {
+            "size": 18657695,
+            "elapsed_s": 0.265723727999557,
+            "fixed_s": 0.012107996149984502,
+            "before": 22.43553381540533,
+            "after": 53.455628943391
+          },
+          "upload_bytes": 18657695,
+          "job": "lab-003-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.8906244419999894,
+          "compute_s": 1.0660951130003014,
+          "return_s": 0.5030838289999338,
+          "decision": {
+            "up_mib_s": 19.835058778005617,
+            "ratio": 0.5009176595793812,
+            "codec_per_mib": 0.01952717672920231,
+            "raw_s": 0.9570868888429402,
+            "gzip_s": 0.851440504420872
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.05056626399982633,
+            "fixed_s": 0.011786936949988558,
+            "before": 50.68534365679056,
+            "after": 19.835058778005617
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.17739617799998086,
+            "fixed_s": 0.011786936949988558,
+            "before": 19.835058778005617,
+            "after": 40.89588451587305
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-004-down"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.6659,
+        3.6411,
+        6.1428,
+        5.866
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 6.501,
+      "p95_s": 6.143,
+      "assignments": [
+        "worker-a",
+        "worker-b",
+        "worker-a",
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "fast",
+      "limits_mib_s": [
+        [
+          96,
+          96
+        ],
+        [
+          96,
+          96
+        ]
+      ],
+      "policy": "multidim",
+      "compression": "auto",
+      "order": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "traces": [
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9051303510000253,
+          "compute_s": 1.2132890650000263,
+          "return_s": 0.4397679919998154,
+          "decision": {
+            "up_mib_s": 5.250688228713193,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 3.594198235786228,
+            "gzip_s": 2.549761570991758
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.04702893200010294,
+            "fixed_s": 0.02322252900012245,
+            "before": null,
+            "after": 5.250688228713193
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.1282700870001463,
+            "fixed_s": 0.02322252900012245,
+            "before": 5.250688228713193,
+            "after": 55.36618402670483
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-001-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.362066897999739,
+          "compute_s": 2.4252150520001123,
+          "return_s": 0.9357096600001569,
+          "decision": {
+            "up_mib_s": 5.6434927097368295,
+            "ratio": 0.55,
+            "codec_per_mib": 0.03,
+            "raw_s": 6.671506064921758,
+            "gzip_s": 4.8063325404662125
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.048820074000104796,
+            "fixed_s": 0.026670669999930396,
+            "before": null,
+            "after": 5.6434927097368295
+          },
+          "upload": {
+            "size": 18657695,
+            "elapsed_s": 0.30824864499936666,
+            "fixed_s": 0.026670669999930396,
+            "before": 5.6434927097368295,
+            "after": 43.04976651091848
+          },
+          "upload_bytes": 18657695,
+          "job": "lab-002-up"
+        },
+        {
+          "node": "worker-b",
+          "download_bytes": 67108864,
+          "get_s": 0.9173003509999944,
+          "compute_s": 1.100327326000297,
+          "return_s": 0.4327055290000317,
+          "decision": {
+            "up_mib_s": 21.381548824657393,
+            "ratio": 0.4923937713075363,
+            "codec_per_mib": 0.019187529909539907,
+            "raw_s": 0.8870393807730282,
+            "gzip_s": 0.8016729588140058
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.050667691999933595,
+            "fixed_s": 0.010111321800059157,
+            "before": 55.36618402670483,
+            "after": 21.381548824657393
+          },
+          "upload": {
+            "size": 9071041,
+            "elapsed_s": 0.14021357799992984,
+            "fixed_s": 0.010111321800059157,
+            "before": 21.381548824657393,
+            "after": 50.70363988202126
+          },
+          "upload_bytes": 9071041,
+          "job": "lab-003-down"
+        },
+        {
+          "node": "worker-a",
+          "download_bytes": 25165824,
+          "get_s": 0.35191925700019056,
+          "compute_s": 2.473993749999863,
+          "return_s": 0.9399131720001606,
+          "decision": {
+            "up_mib_s": 17.29854606785821,
+            "ratio": 0.5009176595793812,
+            "codec_per_mib": 0.019303047657335676,
+            "raw_s": 2.1789557102713033,
+            "gzip_s": 1.8209024233249929
+          },
+          "probe": {
+            "size": 131072,
+            "elapsed_s": 0.047555393999573425,
+            "fixed_s": 0.011138833550080562,
+            "before": 43.04976651091848,
+            "after": 17.29854606785821
+          },
+          "upload": {
+            "size": 18657695,
+            "elapsed_s": 0.2674994720000541,
+            "fixed_s": 0.011138833550080562,
+            "before": 17.29854606785821,
+            "after": 51.16940038234855
+          },
+          "upload_bytes": 18657695,
+          "job": "lab-004-up"
+        }
+      ],
+      "download_bytes": 184549376,
+      "upload_bytes": 55457472,
+      "raw_bytes": 117965136,
+      "gzip_jobs": 4,
+      "verified": 4,
+      "latencies_s": [
+        2.6334,
+        3.7458,
+        4.9323,
+        7.4045
+      ],
+      "encodings": [
+        "gzip",
+        "gzip",
+        "gzip",
+        "gzip"
+      ],
+      "jobs": 4,
+      "batch_s": 7.944,
+      "p95_s": 7.404,
+      "assignments": [
+        "worker-b",
+        "worker-a",
+        "worker-b",
+        "worker-a"
+      ]
+    }
+  ],
+  "diagnose_fast": true
+}

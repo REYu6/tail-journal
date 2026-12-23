@@ -18,6 +18,7 @@ def modes():
     return {
         "images": providers.model_mode("portrait"),
         "models": providers.model_mode("model"),
+        "model_provider": providers.model_provider(),
         "payments": providers.payment_mode(),
     }
 

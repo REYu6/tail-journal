@@ -95,6 +95,11 @@ class DistributedOrder(unittest.TestCase):
         )
         self.assertEqual(self.submit(self.staff, url + "/policy", policy), policy)
         self.assertEqual(self.operator.get(url).json()["policy"], "shortest_queue")
+        both = {"policy": "multidim", "compression": "auto"}
+        self.assertEqual(self.submit(self.staff, url + "/policy", both), both)
+        self.submit(self.staff, url + "/policy", policy)
+        self.assertEqual(self.operator.get(url).json()["compression"], "auto")
+        self.assertEqual(self.staff.post(url + "/policy", json={**both, "compression": "unknown"}).status_code, 422)
         self.assertEqual(
             self.staff.post(
                 "/api/processing/claim", json={"node_id": "printer-a"}

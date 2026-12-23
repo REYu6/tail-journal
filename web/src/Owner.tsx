@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import Auth from "./owner/Auth";
 import { PetDetail, PetForm, PetList } from "./owner/Pets";
-import { Album, OrderDetail, OrderList, OrderModelCompare } from "./owner/Orders";
+import { Album, ModelView, OrderDetail, OrderList, OrderModelCompare } from "./owner/Orders";
 import { Create, WorkDetail } from "./owner/Studio";
 import { Entry, Note, NotFound, Wait } from "./owner/ui";
 import { same, useStudio, type Account, type Nav } from "./owner/data";
@@ -45,6 +45,33 @@ export default function Owner({
   useEffect(() => {
     if (authRoute && user) navigate(destination);
   }, [authRoute, user?.id, destination, navigate]);
+  if (path === "/demo/puppy")
+    return (
+      <Entry
+        title="白色小狗的立体纪念像"
+        intro="根据参考肖像制作的 3D 演示样件。"
+        back={["工作室", () => navigate("/")]}
+      >
+        <div className="ow-model-compare">
+          <figure>
+            <img
+              src="/media/puppy-reference.webp"
+              alt="参考肖像中，小白狗垂着耳朵，两只前爪撑在地上"
+            />
+            <figcaption>参考肖像</figcaption>
+          </figure>
+          <figure>
+            <ModelView
+              url="/media/puppy-figure.glb"
+              alt="奶白色垂耳小狗的 3D 样件"
+              cameraOrbit="-18deg 80deg 110%"
+              disablePan
+            />
+            <figcaption>3D 样件</figcaption>
+          </figure>
+        </div>
+      </Entry>
+    );
   if (!data)
     return (
       <Entry title={authRoute ? "我的账号" : "工作室"}>

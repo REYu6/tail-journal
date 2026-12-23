@@ -157,6 +157,14 @@ def initialize():
                 db.execute(statement)
         # Additive migrations also allow users to retain data across upgrades.
         columns = {
+            "processing_nodes": {"profile": "TEXT NOT NULL DEFAULT '{}'"},
+            "processing_tasks": {
+                "expected_bytes": "BIGINT NOT NULL DEFAULT 0",
+                "compression": "TEXT NOT NULL DEFAULT 'off'",
+                "encoding": "TEXT NOT NULL DEFAULT ''",
+                "wire_bytes": "BIGINT NOT NULL DEFAULT 0",
+                "output_bytes": "BIGINT NOT NULL DEFAULT 0",
+            },
             "orders": {
                 "support_reply": "TEXT NOT NULL DEFAULT ''",
                 "supplement_note": "TEXT NOT NULL DEFAULT ''",
@@ -192,6 +200,7 @@ def initialize():
             ("prices", {"portrait": 2990, "model": 9900}),
             ("daily_limit", 6),
             ("processing_policy", "adaptive"),
+            ("processing_compression", "off"),
             ("processing_rr_cursor", ""),
         ):
             db.execute(

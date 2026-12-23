@@ -1,0 +1,366 @@
+{
+  "seed": 42,
+  "interval_s": 0.18,
+  "single": [
+    {
+      "round": 1,
+      "scenario": "single",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        2.9868
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 2.5234,
+      "jobs": 1,
+      "batch_s": 2.987,
+      "p95_s": 2.987,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 1,
+      "scenario": "single",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.1605
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 3.4285,
+      "jobs": 1,
+      "batch_s": 3.161,
+      "p95_s": 3.161,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "single",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.0943
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 2.2578,
+      "jobs": 1,
+      "batch_s": 3.094,
+      "p95_s": 3.094,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 2,
+      "scenario": "single",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.1239
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 3.4487,
+      "jobs": 1,
+      "batch_s": 3.124,
+      "p95_s": 3.124,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "single",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.1322
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 3.4168,
+      "jobs": 1,
+      "batch_s": 3.132,
+      "p95_s": 3.132,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 3,
+      "scenario": "single",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        4.0855
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 2.4502,
+      "jobs": 1,
+      "batch_s": 4.085,
+      "p95_s": 4.085,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 4,
+      "scenario": "single",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.2765
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 2.4648,
+      "jobs": 1,
+      "batch_s": 3.277,
+      "p95_s": 3.277,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 4,
+      "scenario": "single",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.0358
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 3.4408,
+      "jobs": 1,
+      "batch_s": 3.036,
+      "p95_s": 3.036,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 5,
+      "scenario": "single",
+      "policy": "multidim",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.2051
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 2.5071,
+      "jobs": 1,
+      "batch_s": 3.205,
+      "p95_s": 3.205,
+      "assignments": [
+        "worker-b"
+      ]
+    },
+    {
+      "round": 5,
+      "scenario": "single",
+      "policy": "adaptive",
+      "compression": "off",
+      "order": [
+        "large"
+      ],
+      "limits_mib_s": [
+        [
+          8,
+          1.5
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "upload_bytes": 4113684,
+      "raw_bytes": 4113684,
+      "gzip_jobs": 0,
+      "verified": 1,
+      "latencies_s": [
+        3.1896
+      ],
+      "encodings": [
+        "identity"
+      ],
+      "estimated_s": 3.3548,
+      "jobs": 1,
+      "batch_s": 3.19,
+      "p95_s": 3.19,
+      "assignments": [
+        "worker-b"
+      ]
+    }
+  ]
+}

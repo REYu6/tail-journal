@@ -39,7 +39,17 @@ import {
   Wait,
 } from "./ui";
 
-function ModelView({ url, disablePan = false }: { url: string; disablePan?: boolean }) {
+export function ModelView({
+  url,
+  alt = "可旋转查看的宠物立体模型",
+  cameraOrbit,
+  disablePan = false,
+}: {
+  url: string;
+  alt?: string;
+  cameraOrbit?: string;
+  disablePan?: boolean;
+}) {
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
   const node = useRef<HTMLElement | null>(null);
@@ -88,7 +98,8 @@ function ModelView({ url, disablePan = false }: { url: string; disablePan?: bool
           {
             ref: node,
             src: url,
-            alt: "可旋转查看的宠物立体模型",
+            alt,
+            "camera-orbit": cameraOrbit,
             "camera-controls": true,
             "disable-pan": disablePan,
             "touch-action": "pan-y",
@@ -254,6 +265,7 @@ export function OrderDetail({
   const action = useAction(refresh);
   const pet = data.pets.find((p) => same(p.id, order.pet_id));
   const model = order.kind === "model";
+  const hunyuan = data.mode.model_provider === "hunyuan";
   const label = orderLabel(order),
     paid = order.payment_status === "paid",
     ready = order.generation_status === "ready",
@@ -392,9 +404,12 @@ export function OrderDetail({
                       <button
                         className="ow-btn ow-secondary"
                         disabled={action.busy}
-                        onClick={() => setRevision((v) => !v)}
+                        onClick={() => {
+                          if (hunyuan) setHelp(true);
+                          else setRevision((v) => !v);
+                        }}
                       >
-                        提出一次修改
+                        {hunyuan ? "联系运营修改" : "提出一次修改"}
                       </button>
                     )}
                   </>
@@ -453,6 +468,9 @@ export function OrderDetail({
               }
             />
           )}
+          {model && paid && ["failed", "uncertain"].includes(order.generation_status) && (
+            <a href="/demo/puppy">查看白色小狗的 3D 样件</a>
+          )}
           {order.payment_status === "refunded" && (
             <p className="ow-subtle">该订单已退款，作品下载已关闭。</p>
           )}
@@ -481,7 +499,9 @@ export function OrderDetail({
           <h2>补充建模资料</h2>
           <p>
             {order.supplement_note ||
-              "请补充清晰的参考角度，以便运营继续建模。"}
+              (hunyuan
+                ? "请选择一张清晰正面照，以便继续建模。"
+                : "请补充清晰的参考角度，以便运营继续建模。")}
           </p>
           <div className="ow-picks">
             {pet.photos.map((p) => {
@@ -491,13 +511,13 @@ export function OrderDetail({
                 <button
                   type="button"
                   key={id}
-                  disabled={!selected && supplementPhotos.length >= 4}
+                  disabled={!hunyuan && !selected && supplementPhotos.length >= 4}
                   className={"ow-pick " + (selected ? "is-current" : "")}
                   aria-label={"选择 " + p.name}
                   aria-pressed={selected}
                   onClick={() => {
                     setSupplementPhotos((ids) =>
-                      selected ? ids.filter((v) => v !== id) : [...ids, id],
+                      selected ? ids.filter((v) => v !== id) : hunyuan ? [id] : [...ids, id],
                     );
                     setSupplementConsent(false);
                   }}
@@ -548,7 +568,7 @@ export function OrderDetail({
         </section>
       )}
 
-      {revision && !order.owner_confirmed && !delivered && (
+      {revision && !hunyuan && !order.owner_confirmed && !delivered && (
         <form
           className="ow-panel ow-form ow-spaced"
           onSubmit={(e) => {

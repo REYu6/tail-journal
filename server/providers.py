@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageOps
 from . import storage
 from .demo_model import demo_mesh
 from .mesh_files import inspect_stl, stl_from_glb
+from .transfer import estimate_stl_bytes
 
 
 class ProviderError(RuntimeError):
@@ -26,6 +27,10 @@ class PaymentPending(ProviderError):
     def __init__(self, refund_id: str):
         super().__init__("退款已提交，等待支付平台确认")
         self.refund_id = refund_id
+
+
+_TOKENHUB_3D_URL = "https://tokenhub.tencentmaas.com/v1/api/3d"
+_HUNYUAN_MODEL = "hy-3d-3.1"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -47,6 +52,15 @@ def model_mode(kind: str = "portrait") -> str:
     value = os.getenv(var, "demo").lower()
     if value not in {"demo", "live"}:
         raise ProviderError(f"{var} 应为 demo 或 live")
+    return value
+
+
+def model_provider() -> str:
+    if model_mode("model") == "demo":
+        return "demo"
+    value = os.getenv("PET_3D_PROVIDER", "fal").strip().lower()
+    if value not in {"fal", "hunyuan"}:
+        raise ProviderError("PET_3D_PROVIDER 应为 fal 或 hunyuan")
     return value
 
 
@@ -166,12 +180,35 @@ def _dash_headers():
     return {"Authorization": "Bearer " + _required("DASHSCOPE_API_KEY")}
 
 
+def _hunyuan(operation, fields):
+    headers = {"Authorization": "Bearer " + _required("TENCENT_TOKENHUB_API_KEY")}
+    return _json(f"{_TOKENHUB_3D_URL}/{operation}", headers, {"model": _HUNYUAN_MODEL, **fields})
+
+
+def _submit_hunyuan(image_keys):
+    if len(image_keys) != 1:
+        raise ProviderError("混元建模需要一张正面参考图")
+    source = storage.source_image(image_keys[0])
+    body = {"generate_type": "Normal"}
+    # TokenHub accepts raw Base64 for local photos and signed URLs for remote storage.
+    if source.startswith("data:"):
+        image_base64 = source.partition(",")[2]
+        if not image_base64 or len(image_base64) > 6_000_000:
+            raise ProviderError("参考图编码后需小于 6 MB")
+        body["image_base64"] = image_base64
+    else:
+        body["image_url"] = source
+    remote = _hunyuan("submit", body).get("id")
+    if not isinstance(remote, str) or not re.fullmatch(r"[0-9]{1,32}", remote):
+        raise ProviderError("混元未返回可查询的任务编号")
+    return "hunyuan:" + remote
+
+
 def submit_model(kind: str, image_keys: list[str], prompt: str, style: str = "",
                  count: int = 1, request_key: str | None = None) -> str:
     """A vendor task can run after a timeout. Caller persists the returned ID at once.
 
-    Neither inference provider documents a usable idempotency token; the application
-    should reconcile an ambiguous submission instead of submitting a duplicate.
+    Reconcile ambiguous submissions before submitting again.
     """
     mode = model_mode(kind)
     if not image_keys or len(image_keys) > (10 if kind == "portrait" else 4):
@@ -187,7 +224,12 @@ def submit_model(kind: str, image_keys: list[str], prompt: str, style: str = "",
             outputs = [{"kind": "glb", "key": storage.put(glb, "glb"), "bytes": len(glb)}]
             if os.getenv("PET_DISTRIBUTED") != "1":
                 outputs.append({"kind": "stl", "key": storage.put(stl, "stl")})
+            else:
+                outputs[0]["expected_bytes"] = estimate_stl_bytes(glb)
         return _receipt("demo", {"kind": kind, "outputs": outputs})
+
+    if kind == "model" and model_provider() == "hunyuan":
+        return _submit_hunyuan(image_keys)
 
     photos = [storage.source_image(key) for key in image_keys]
     if kind == "portrait":
@@ -231,6 +273,43 @@ def _file_url(value):
     return value.get("url") if isinstance(value, dict) else value
 
 
+def _archive_model(glb, stl, domains, defer_conversion):
+    data = _download(glb, domains, 200 * 1024 * 1024)
+    if data[:4] != b"glTF":
+        raise ProviderError("建模结果不是有效的 GLB 文件")
+    # Export the same geometry for STL review when the provider returns GLB alone.
+    printable = None
+    if stl or not defer_conversion:
+        printable = _download(stl, domains, 200 * 1024 * 1024) if stl else stl_from_glb(data)
+    outputs = [{"kind": "glb", "key": storage.put(data, "glb"), "bytes": len(data)}]
+    if printable is not None:
+        outputs.append({"kind": "stl", "key": storage.put(printable, "stl"), "bytes": len(printable)})
+    elif defer_conversion:
+        outputs[0]["expected_bytes"] = estimate_stl_bytes(data)
+    return {"status": "succeeded", "outputs": outputs}
+
+
+def _poll_hunyuan(remote, defer_conversion):
+    if not re.fullmatch(r"[0-9]{1,32}", remote):
+        raise ValueError("混元任务标识无效")
+    report = _hunyuan("query", {"id": remote})
+    state = report.get("status")
+    if state in ("queued", "in_progress"):
+        return {"status": "pending"}
+    if state == "failed":
+        return {"status": "failed", "error": "混元建模任务失败"}
+    if state != "completed":
+        raise ProviderError("混元返回了未知任务状态")
+    glb = next(
+        (item.get("url") for item in (report.get("data") or [])
+         if isinstance(item, dict) and item.get("type") == "glb"),
+        None,
+    )
+    if not isinstance(glb, str) or not glb:
+        return {"status": "failed", "error": "混元未返回 GLB 文件"}
+    return _archive_model(glb, None, ("tencentcos.cn",), defer_conversion)
+
+
 def poll_model(kind: str, task_id: str, *, defer_conversion: bool = False) -> dict:
     provider, sep, remote = task_id.partition(":")
     if provider == "demo":
@@ -263,6 +342,8 @@ def poll_model(kind: str, task_id: str, *, defer_conversion: bool = False) -> di
             outputs.append({"kind":"image","key":storage.put(normalized, "jpg")})
         return {"status": "succeeded", "outputs": outputs}
 
+    if provider == "hunyuan" and kind == "model":
+        return _poll_hunyuan(remote, defer_conversion)
     if provider != "fal" or kind != "model":
         raise ValueError("生成任务类型不符")
     path = remote if canonical_fal_path else "/fal-ai/meshy/requests/" + remote
@@ -279,17 +360,7 @@ def poll_model(kind: str, task_id: str, *, defer_conversion: bool = False) -> di
     stl = _file_url(models.get("stl") or result.get("model_stl"))
     if not glb:
         return {"status": "failed", "error": "建模服务未返回 GLB 文件"}
-    domains = ("fal.media", "meshy.ai", "meshy.art")
-    data = _download(glb, domains, 200 * 1024 * 1024)
-    if data[:4] != b"glTF":
-        raise ProviderError("建模结果不是有效的 GLB 文件")
-    # STL is optional in Meshy's response. A local scene export avoids a second
-    # generation charge and gives the reviewer the exact approved geometry.
-    outputs = [{"kind": "glb", "key": storage.put(data, "glb"), "bytes": len(data)}]
-    if stl or not defer_conversion:
-        printable = _download(stl, domains, 200 * 1024 * 1024) if stl else stl_from_glb(data)
-        outputs.append({"kind": "stl", "key": storage.put(printable, "stl")})
-    return {"status": "succeeded", "outputs": outputs}
+    return _archive_model(glb, stl, ("fal.media", "meshy.ai", "meshy.art"), defer_conversion)
 
 
 

@@ -4,10 +4,12 @@ import { api } from "../common";
 import { abbr, Blank, Tag } from "./shared";
 
 const policies = {
+  multidim: "多维网络感知",
   adaptive: "网络自适应",
   round_robin: "轮流分配",
   shortest_queue: "最短队列",
 };
+const compressionModes = { off: "原样上传", auto: "带宽自适应", gzip: "固定 gzip" };
 type Policy = keyof typeof policies;
 interface NodeState {
   node_id: string;
@@ -15,6 +17,7 @@ interface NodeState {
   read_mbps: number;
   write_mbps: number;
   compute_s: number;
+  profile: { fixed_s?: number };
   queued: number;
   running: number;
   last_seen: number;
@@ -25,6 +28,10 @@ interface Task {
   status: string;
   node_id: string;
   input_bytes: number;
+  expected_bytes: number;
+  wire_bytes: number;
+  output_bytes: number;
+  encoding: string;
   epoch: number;
   estimate_s: number;
   reason: string;
@@ -41,6 +48,7 @@ interface ScheduleEvent {
 interface Snapshot {
   enabled: boolean;
   policy: Policy;
+  compression: keyof typeof compressionModes;
   nodes: NodeState[];
   tasks: Task[];
   events: ScheduleEvent[];
@@ -78,10 +86,10 @@ export default function Scheduler({ canChange }: { canChange: boolean }) {
       document.removeEventListener("visibilitychange", tick);
     };
   }, [load]);
-  async function change(policy: string) {
+  async function change(policy: string, compression?: string) {
     setSaving(true);
     try {
-      await api("/admin/scheduler/policy", "POST", {policy});
+      await api("/admin/scheduler/policy", "POST", {policy, compression});
       await load();
     } catch (err) { setError((err as Error).message); }
     finally { setSaving(false); }
@@ -97,11 +105,16 @@ export default function Scheduler({ canChange }: { canChange: boolean }) {
             ? <select value={data.policy} disabled={saving} onChange={e => void change(e.target.value)}>
                 {Object.entries(policies).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
               </select> : <strong>{policies[data.policy]}</strong>}</label>
+          <label>STL 上传 {canChange && data.enabled
+            ? <select value={data.compression} disabled={saving} onChange={e => void change(data.policy, e.target.value)}>
+                {Object.entries(compressionModes).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+              </select> : <strong>{compressionModes[data.compression]}</strong>}</label>
         </div>
         {data.nodes.length ? <div className="sched-nodes">{data.nodes.map(n => <article key={n.node_id}>
           <header><strong><Network size={16}/> {n.node_id}</strong><span className={n.online ? "sched-online" : ""}>{n.online ? "在线" : "离线"}</span></header>
           <dl>
             <dt>读取 / 写入</dt><dd>{fixed(n.read_mbps)} / {fixed(n.write_mbps)} MiB/s</dd>
+            <dt>探测首部时延</dt><dd>{n.profile.fixed_s ? fixed(n.profile.fixed_s * 1000) + " ms" : "—"}</dd>
             <dt>处理 / 排队</dt><dd>{n.running} / {n.queued} 单</dd>
             <dt>最近心跳</dt><dd>{clock(n.last_seen)}</dd>
           </dl>
@@ -112,7 +125,11 @@ export default function Scheduler({ canChange }: { canChange: boolean }) {
         {data.tasks.length ? <div className="sched-table"><table>
           <thead><tr><th>订单 / 模型大小</th><th>节点 / 租约版本</th><th>分配依据</th><th>状态</th></tr></thead>
           <tbody>{data.tasks.map(t => <tr key={t.job_id}>
-            <td title={t.target_id}>{abbr(t.target_id)}<small>{fixed(t.input_bytes / 1048576)} MiB</small></td>
+            <td title={t.target_id}>{abbr(t.target_id)}<small>GLB {fixed(t.input_bytes / 1048576)} MiB</small>
+              {t.expected_bytes > 0 && <small>预计 STL {fixed(t.expected_bytes / 1048576)} MiB</small>}
+              {t.wire_bytes > 0 && <small>{t.encoding === "gzip" ? "gzip" : "原样"}上传 {fixed(t.wire_bytes / 1048576)} MiB
+                {t.output_bytes > t.wire_bytes && " · 节省 " + Math.round(100 * (1 - t.wire_bytes / t.output_bytes)) + "%"}</small>}
+            </td>
             <td>{t.node_id || "待分配"}{t.epoch > 0 && <small>第 {t.epoch} 版</small>}</td>
             <td>{t.node_id ? policies[t.policy] : "等待可用节点"}{t.node_id && <small>预计 {fixed(t.estimate_s)} 秒 · {t.reason}</small>}</td>
             <td><Tag value={t.status}/></td>
